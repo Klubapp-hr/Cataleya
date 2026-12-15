@@ -11,6 +11,7 @@ import { Icon } from './ui';
 
 const SKIP = 'cataleya.chrome-gate-skip';
 const GUIDE = '/obavijesti';
+const HIDE = 'cataleya.chrome-hint-hidden-until';
 
 /** Mobitel, ali nije Chrome (Samsung, Safari, Instagram, Facebook…): uputa preko cijelog zaslona. */
 export function ChromeGate() {
@@ -22,7 +23,10 @@ export function ChromeGate() {
       return false;
     }
   });
-  if (skip || isNativeApp() || isStandalone() || !isMobile() || isChrome() || pathname === GUIDE) return null;
+  // Odluka 15. 12. 2026.: dok je Cataleya web aplikacija, otvara se u svakom pregledniku (roditelji dolaze preko QR koda
+  // iz kamere i WhatsAppa). Chrome se samo preporučuje trakom (InstallBanner). Ugašeno dok Marko ne kaže drukčije.
+  const GATE_ON = false;
+  if (!GATE_ON || skip || isNativeApp() || isStandalone() || !isMobile() || isChrome() || pathname === GUIDE) return null;
   const where = isSamsungBrowser() ? 'Samsungovom pregledniku' : isIos() ? 'Safariju ili drugom pregledniku' : 'pregledniku koji nije Chrome';
   return (
     <div className="fixed inset-0 z-[100] overflow-y-auto bg-pitch-950 px-5 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-[calc(env(safe-area-inset-top)+2rem)]">
@@ -33,7 +37,7 @@ export function ChromeGate() {
           Aplikaciju si otvorio u <b>{where}</b>. Na početni zaslon dodaje se iz preglednika <b>Chrome</b>, a bez toga ne dobivaš
           obavijesti o golovima i rezultatima.
         </p>
-        <a href={chromeIntentUrl()} className="mt-6 block w-full rounded-2xl bg-white py-4 text-[17px] font-extrabold text-ink shadow-lg">
+        <a href={chromeIntentUrl()} className="mt-6 block w-full rounded-2xl bg-brand py-4 text-[17px] font-extrabold text-white shadow-lg">
           Otvori u Chromeu
         </a>
         <a href={chromeStoreUrl()} className="mt-3 block w-full rounded-2xl bg-white/12 py-3 font-bold ring-1 ring-white/30">
@@ -67,16 +71,32 @@ export function InstallBanner() {
   const [, tick] = useState(0);
   const [open, setOpen] = useState(false);
   useEffect(() => onInstallChange(() => tick((n) => n + 1)), []);
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return Number(localStorage.getItem(HIDE) ?? 0) > Date.now();
+    } catch {
+      return false;
+    }
+  });
+  const hide = () => {
+    try {
+      localStorage.setItem(HIDE, String(Date.now() + 7 * 86400000));
+    } catch {
+      // bez pohrane: skriveno dok je stranica otvorena
+    }
+    setHidden(true);
+  };
   if (isNativeApp() || isStandalone() || !isMobile()) return null;
   const ios = isIos();
   if (!isChrome()) {
+    // Drugi preglednik: aplikacija radi, samo mirna preporuka za Chrome (može se zatvoriti na 7 dana).
+    if (hidden) return null;
     return (
-      <div className="bg-live px-4 py-2.5 text-white">
-        <div className="flex items-center gap-3">
-          <Icon name="info" className="size-6 shrink-0" />
-          <span className="flex-1 text-[13px] leading-tight"><b className="block text-[15px]">Otvori aplikaciju u Chromeu</b>Iz Chromea je dodaješ na početni zaslon.</span>
-          <a href={chromeIntentUrl()} className="rounded-lg bg-white px-3 py-1.5 text-[13px] font-extrabold text-live">Chrome</a>
-        </div>
+      <div className="flex items-center gap-3 border-b border-line bg-paper px-4 py-2 text-[12px] leading-tight">
+        <Icon name="home" className="size-5 shrink-0 text-brand" />
+        <span className="flex-1">Za obavijesti i ikonu na početnom zaslonu otvori u <b>Chromeu</b>.</span>
+        <a href={chromeIntentUrl()} className="rounded-lg bg-brand px-2.5 py-1 text-[12px] font-extrabold text-white">Chrome</a>
+        <button type="button" aria-label="Zatvori" onClick={hide} className="grid size-7 place-items-center text-white/50"><Icon name="x" className="size-4" /></button>
       </div>
     );
   }

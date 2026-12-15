@@ -27,7 +27,7 @@ export function Poster() {
       </div>
 
       <div
-        className="poster mx-auto flex flex-col items-center overflow-hidden bg-pitch-900 text-center text-white shadow-xl print:shadow-none"
+        className="poster on-color mx-auto flex flex-col items-center overflow-hidden bg-[#2f7a4d] text-center text-white shadow-xl print:shadow-none"
         style={{
           width: size === 'A4' ? '210mm' : '148mm',
           height: size === 'A4' ? '297mm' : '210mm',

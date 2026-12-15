@@ -20,7 +20,7 @@ export function HubLayout() {
         </div>
       )}
       <InstallBanner />
-      <header className="sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
+      <header className="app-header sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
         <div className="flex items-center gap-3">
           <NavLink to="/" className="flex min-w-0 items-center gap-3">
             <img src="/logo.svg" alt="" className="size-11 drop-shadow-[0_0_12px_rgb(255_255_255_/_0.22)]" />
@@ -29,13 +29,11 @@ export function HubLayout() {
               <div className="mt-1 truncate text-[11px] font-semibold tracking-[0.18em] text-white/60 uppercase">Službena aplikacija</div>
             </div>
           </NavLink>
-          <NavLink
-            to={org ? '/organizacija' : '/prijava'}
-            aria-label={org ? 'Organizacija' : 'Prijava za organizatore i zapisničare'}
-            className={`ml-auto grid size-10 shrink-0 place-items-center rounded-full ring-1 ${org ? 'bg-brand/20 text-brand-soft ring-brand/50' : 'bg-white/8 text-white/75 ring-white/15'}`}
-          >
-            <Icon name={org ? 'edit' : 'key'} className="size-5" />
-          </NavLink>
+          {org && (
+            <NavLink to="/organizacija" aria-label="Organizacija" className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30">
+              <Icon name="edit" className="size-5" />
+            </NavLink>
+          )}
         </div>
       </header>
       <main className="flex-1 px-4 pb-28 pt-3">
@@ -123,7 +121,7 @@ function Welcome() {
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2">
           <button type="button" onClick={close} className="min-h-11 rounded-xl bg-white/10 px-4 text-sm font-extrabold ring-1 ring-white/15">Kasnije</button>
-          <Link to="/obavijesti" onClick={close} className="grid min-h-11 place-items-center rounded-xl bg-white px-4 text-sm font-extrabold text-ink">Uključi</Link>
+          <Link to="/obavijesti" onClick={close} className="grid min-h-11 place-items-center rounded-xl bg-brand px-4 text-sm font-extrabold text-white">Uključi</Link>
         </div>
       </div>
     </div>
@@ -132,7 +130,7 @@ function Welcome() {
 
 export function ClubBadge({ club, name, size = 'size-8' }: { club?: Pick<Club, 'logo_path' | 'name'> | null; name?: string; size?: string }) {
   const logo = assetUrl(club?.logo_path);
-  if (logo) return <img src={logo} alt="" className={`${size} shrink-0 rounded-full bg-white object-contain p-0.5`} />;
+  if (logo) return <img src={logo} alt="" className={`${size} shrink-0 rounded-full bg-paper object-contain p-0.5 ring-1 ring-line`} />;
   return <TeamBadge name={club?.name ?? name ?? '?'} size={size} />;
 }
 

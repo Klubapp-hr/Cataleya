@@ -72,11 +72,11 @@ export function Contact() {
           {/* Zamka za robote: ljudi ovo polje ne vide. */}
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden value={form.website} onChange={(e) => set('website', e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" name="website" />
           <label className="flex items-start gap-3 text-[13px] leading-relaxed text-white/80">
-            <input id="kontakt-privola" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-white" />
+            <input id="kontakt-privola" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#2f7a4d]" />
             <span>Pristajem da organizator spremi moje ime, e-mail i telefon samo radi odgovora na ovu poruku. <Link to="/privatnost" className="font-bold underline">Privatnost</Link></span>
           </label>
           {error && <p className="text-[13px] font-bold text-[#ffd0d8]">{error}</p>}
-          <button type="submit" disabled={busy || !form.consent} className="min-h-12 w-full rounded-xl bg-white px-4 text-sm font-extrabold text-ink disabled:opacity-50">
+          <button type="submit" disabled={busy || !form.consent} className="min-h-12 w-full rounded-xl bg-brand px-4 text-sm font-extrabold text-white disabled:opacity-50">
             {busy ? 'Šaljem…' : 'Pošalji poruku'}
           </button>
         </form>

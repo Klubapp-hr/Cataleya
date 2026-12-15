@@ -33,9 +33,13 @@ Organizacija upisuje turnire i sadržaj, zapisničari rezultate (PIN). Sponzori 
 ## Adresa i tehnika
 Ostaje **https://cataleya.klubapp.hr**. Postojeća aplikacija (React, vlastiti Supabase na serveru klubapp.hr) se nadograđuje.
 
-## Čeka odluku (Marko)
-A) samo Chrome ili svi preglednici · B) kartice Indoor/Proljeće/Jesen u izborniku · C) ključić za prijavu u „Više” ·
-D) svijetli smjer izgleda (bijele kartice). Grokovo mišljenje. Vikendi i kategorije Indoora. Zapisničar po polovici ili terenu.
+## Odluke (Marko, 15. 12. 2026.)
+- **Sada web aplikacija, otvara se u svakom pregledniku** (QR iz kamere, WhatsApp, Safari). Chrome se samo preporučuje trakom
+  (za obavijesti i ikonu). Kasnije App Store i Google Play (svoja aplikacija).
+- Kartice **Indoor / Proljeće / Jesen** ostaju u donjem izborniku.
+- Ključić za prijavu ide u **Više → Za organizatore** (i dno stranice turnira).
+- **Svijetli izgled:** svijetla podloga, bijele kartice, tamnozeleni tekst; zelena s grba u zaglavlju, tanka crta u bojama cvijeta.
+- Čeka: Grokovo mišljenje, vikendi i kategorije Indoora, zapisničar po polovici ili terenu, pravila turnira, sponzori Indoora.
 
 ## Kako znamo da radi
 Na prvom vikendu Indoora: roditelj sa skeniranim QR kodom za 10 s vidi utakmicu svoje momčadi; zapisničar upisuje i bez signala;

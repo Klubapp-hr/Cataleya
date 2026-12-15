@@ -76,7 +76,7 @@ export function Info() {
       <SectionTitle>Podijeli turnir</SectionTitle>
       <div className="card p-4">
         <div className="flex items-center gap-4">
-          {qr && <img src={qr} alt="QR kod turnira" className="size-28 rounded-lg bg-white p-1.5" />}
+          {qr && <img src={qr} alt="QR kod turnira" className="size-28 rounded-lg bg-paper p-1.5" />}
           <p className="text-[13px] leading-relaxed text-white/70">Skeniraj kamerom mobitela i otvori rezultate uživo. Bez prijave i bez instalacije.</p>
         </div>
         <ShareButton className="mt-4" title={t.name} text={`${t.name}: raspored i rezultati uživo`} url={url} />

@@ -112,7 +112,7 @@ export function NotificationsCard() {
                 className="flex w-full items-center justify-between rounded-xl bg-white/6 px-3 py-2.5 text-left text-[14px] font-semibold">
                 {c.label}
                 <span className={`relative h-6 w-10 rounded-full transition ${on ? 'bg-brand' : 'bg-white/20'}`}>
-                  <span className={`absolute top-0.5 size-5 rounded-full bg-white transition-all ${on ? 'left-[18px]' : 'left-0.5'}`} />
+                  <span className={`absolute top-0.5 size-5 rounded-full bg-paper shadow transition-all ${on ? 'left-[18px]' : 'left-0.5'}`} />
                 </span>
               </button>
             );

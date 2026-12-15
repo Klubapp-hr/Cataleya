@@ -9,7 +9,7 @@ export function SponsorLogo({ s, className = 'h-14 w-32' }: { s: Sponsor; classN
   const inner = logo
     ? <img src={logo} alt={s.name} className="max-h-full max-w-full object-contain" />
     : <span className="px-2 text-center text-[13px] font-extrabold leading-tight text-[#1f2a24]">{s.name}</span>;
-  const cls = `${className} flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-[0_4px_12px_-8px_rgb(0_40_20_/_0.5)]`;
+  const cls = `${className} flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-paper p-1.5 ring-1 ring-line shadow-[0_4px_12px_-8px_rgb(0_40_20_/_0.5)]`;
   return s.url
     ? <a href={s.url} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
     : <div className={cls}>{inner}</div>;

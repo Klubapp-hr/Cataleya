@@ -5,23 +5,28 @@
 @import '@fontsource/montserrat/800.css';
 @import '@fontsource/montserrat/900.css';
 
-/* Boje Cataleya Cupa: cijela aplikacija svijetlozelena (#459967), naslovi žuti, logo je cvijet
-   u duginim bojama. Žuta samo za zvjezdice i pehare. */
+/* Boje Cataleya Cupa (svijetli smjer, odluka 15. 12. 2026.): svijetla podloga, bijele kartice,
+   tamnozeleni tekst; zelena s grba (#459967) u zaglavlju, logo je cvijet u duginim bojama.
+   „white” je u ovoj aplikaciji boja TEKSTA (tamna); prava bijela površina je „paper”.
+   Na tamnim i obojenim površinama (zaglavlje, gumbi, uživo, video) --color-white se vraća na bijelu. */
 @theme {
   --font-sans: 'Montserrat', system-ui, sans-serif;
 
-  --color-pitch-950: #459967;
-  --color-pitch-900: #459967;
-  --color-pitch-850: #4fa170;
-  --color-pitch-800: #56a777;
-  --color-pitch-700: #5dad7d;
-  --color-pitch-600: #66b385;
+  --color-pitch-950: #f3f6f3;
+  --color-pitch-900: #ffffff;
+  --color-pitch-850: #ffffff;
+  --color-pitch-800: #eef3ef;
+  --color-pitch-700: #e3ebe5;
+  --color-pitch-600: #d5e2d8;
   --color-ink: #10301d;
-  --color-line: rgb(255 255 255 / 0.18);
+  --color-line: rgb(16 48 29 / 0.1);
+  --color-white: #10301d;
+  --color-paper: #ffffff;
+  --color-header: #459967;
 
   --color-brand: #2f7a4d;
   --color-brand-deep: #286a42;
-  --color-brand-soft: #ffd84a;
+  --color-brand-soft: #2f7a4d;
   --color-gold: #f2c230;
   --color-gold-soft: #f7d873;
   --color-bloom-pink: #ff4fa3;
@@ -33,7 +38,7 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     @apply bg-pitch-950 font-sans text-white antialiased;
@@ -59,7 +64,7 @@
 }
 
 @utility card {
-  @apply rounded-2xl border border-line bg-pitch-850 shadow-[0_6px_18px_-12px_rgb(0_40_20_/_0.35)];
+  @apply rounded-xl border border-line bg-pitch-850 shadow-[0_1px_2px_rgb(16_48_29_/_0.06)];
 }
 
 /* Veliki naslovi žuti kao na plakatu turnira, s laganom sjenom da se čitaju na zelenoj. */
@@ -68,7 +73,28 @@
   main .heading.text-\[26px\],
   main .heading.text-\[28px\] {
     color: var(--color-brand-soft);
-    text-shadow: 0 1px 2px rgb(0 40 20 / 0.35);
+  }
+  /* Obojene i tamne površine: tekst i „white” su ondje prava bijela. */
+  .on-color, .bg-brand, .bg-brand-deep, .bg-live, .bg-black, .bg-bloom-violet\/90,
+  [class*='bg-black/'], [class*='bg-live/'] {
+    --color-white: #ffffff;
+  }
+  /* Zaglavlje: zelena s grba i tanka crta u bojama cvijeta. */
+  .app-header {
+    --color-white: #ffffff;
+    color: #ffffff;
+    background-color: var(--color-header) !important;
+    border-bottom: 0 !important;
+    background-image: linear-gradient(90deg, var(--color-bloom-pink), var(--color-bloom-violet) 50%, var(--color-bloom-cyan));
+    background-size: 100% 3px;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+  /* Odabrani čip u zaglavlju: bijeli s zelenim slovima. */
+  .app-header .bg-brand {
+    --color-white: var(--color-brand);
+    background-color: var(--color-paper) !important;
+    color: var(--color-brand) !important;
   }
 }
 

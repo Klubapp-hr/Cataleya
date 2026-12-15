@@ -25,7 +25,7 @@ export function About() {
           </Link>
         ))}
       </div>
-      <Link to="/kontakt" className="mt-6 grid min-h-11 place-items-center rounded-xl bg-white px-4 text-sm font-extrabold text-ink">Kontaktirajte nas</Link>
+      <Link to="/kontakt" className="mt-6 grid min-h-11 place-items-center rounded-xl bg-brand px-4 text-sm font-extrabold text-white">Kontaktirajte nas</Link>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export function BrowserWarning() {
       <p className="mt-2 text-[14px] leading-relaxed text-white/80">
         Ovdje se aplikacija ne može dodati na početni zaslon i obavijesti ne rade. Otvori je u Chromeu.
       </p>
-      <a href={chromeIntentUrl()} className="mt-3 flex items-center justify-center rounded-xl bg-white px-4 py-3 text-sm font-extrabold text-ink">
+      <a href={chromeIntentUrl()} className="mt-3 flex items-center justify-center rounded-xl bg-brand px-4 py-3 text-sm font-extrabold text-white">
         Otvori u Chromeu
       </a>
     </div>

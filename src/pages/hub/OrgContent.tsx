@@ -123,7 +123,7 @@ function NewsEditor({ org, item, isNew, onClose }: { org: Session; item: NewsIte
         <ImagePick org={org} value={n.image_path} onChange={(p) => set('image_path', p)} label="Naslovna slika" />
         <Field label="Datum objave"><Input id="v-datum" type="datetime-local" value={toLocalInput(n.published_at)} onChange={(e) => e.target.value && set('published_at', new Date(e.target.value).toISOString())} /></Field>
         <label className="flex items-center gap-3 text-[14px] font-bold">
-          <input type="checkbox" checked={n.is_published} onChange={(e) => set('is_published', e.target.checked)} className="size-5 accent-white" />
+          <input type="checkbox" checked={n.is_published} onChange={(e) => set('is_published', e.target.checked)} className="size-5 accent-[#2f7a4d]" />
           Objavljeno (bez kvačice je skica)
         </label>
         <div className="flex gap-2 pt-1">
@@ -208,7 +208,7 @@ export function VideosTab({ org }: { org: Session }) {
         </Field>
         <Field label="Naslov"><Input id="yt-naslov" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="npr. Finale 2016. godište – uživo" maxLength={200} /></Field>
         <label className="flex items-center gap-3 text-[14px] font-bold">
-          <input type="checkbox" checked={isLive} onChange={(e) => setIsLive(e.target.checked)} className="size-5 accent-white" />
+          <input type="checkbox" checked={isLive} onChange={(e) => setIsLive(e.target.checked)} className="size-5 accent-[#2f7a4d]" />
           Prijenos uživo (ide na vrh početne)
         </label>
         {link && !id && <p className="text-[12px] font-bold text-[#ffd0d8]">To nije YouTube link.</p>}
@@ -284,7 +284,7 @@ function SponsorEditor({ org, item, isNew, onClose }: { org: Session; item: Spon
           <Field label="Redoslijed"><Input id="s-red" type="number" value={s.sort_order} onChange={(e) => set('sort_order', Number(e.target.value) || 0)} /></Field>
         </div>
         <label className="flex items-center gap-3 text-[14px] font-bold">
-          <input type="checkbox" checked={s.is_active} onChange={(e) => set('is_active', e.target.checked)} className="size-5 accent-white" />
+          <input type="checkbox" checked={s.is_active} onChange={(e) => set('is_active', e.target.checked)} className="size-5 accent-[#2f7a4d]" />
           Prikazuje se u aplikaciji
         </label>
         <div className="flex gap-2 pt-1">
@@ -369,7 +369,7 @@ export function MessagesTab({ org }: { org: Session }) {
               <div className="font-extrabold">{m.name}</div>
               <div className="text-[12px] text-white/65">{new Date(m.created_at).toLocaleString('hr-HR', { timeZone: 'Europe/Zagreb' })}</div>
             </div>
-            {!m.handled && <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-ink uppercase">Novo</span>}
+            {!m.handled && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold text-white uppercase">Novo</span>}
           </div>
           <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed">{m.message}</p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-bold">

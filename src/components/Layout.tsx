@@ -18,7 +18,7 @@ export function Layout() {
         </div>
       )}
       <InstallBanner />
-      <header className="sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-2.5 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
+      <header className="app-header sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-2.5 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
         <div className="flex items-center gap-3">
           <NavLink to="/" aria-label="Svi turniri Cataleya Cupa" className="-ml-2 -mr-1 grid size-8 shrink-0 place-items-center rounded-full text-white/60">
             <Icon name="back" className="size-5" />
@@ -26,7 +26,7 @@ export function Layout() {
           <NavLink to={base} className="flex min-w-0 items-center gap-3">
             <Emblem className="size-11 drop-shadow-[0_0_12px_rgb(255_255_255_/_0.22)]" />
             <div className="min-w-0 leading-none">
-              <div className="heading truncate text-[19px]">{snap.tournament.name}</div>
+              <div className="heading line-clamp-2 text-[17px] leading-tight">{snap.tournament.name}</div>
               <div className="mt-1 truncate text-[11px] font-semibold tracking-[0.18em] text-white/60 uppercase">
                 {snap.tournament.place}
               </div>
@@ -36,19 +36,11 @@ export function Layout() {
             <NavLink
               to={session.role !== 'field' ? `${base}/admin` : `${base}/zapisnik`}
               aria-label={session.role !== 'field' ? 'Uređivanje' : 'Zapisnik'}
-              className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-soft ring-1 ring-brand/40"
+              className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30"
             >
               <Icon name={session.role !== 'field' ? 'edit' : 'whistle'} className="size-5" />
             </NavLink>
-          ) : (
-            <NavLink
-              to={`${base}/prijava`}
-              aria-label="Prijava za zapisničare"
-              className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-white/8 text-white/75 ring-1 ring-white/15"
-            >
-              <Icon name="key" className="size-5" />
-            </NavLink>
-          )}
+          ) : null}
         </div>
         {!staff && <CategoryPicker />}
       </header>
