@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import { InstagramSheet } from '../components/InstagramImages';
+import { activeSponsors, useContent } from '../data/content';
+import { matchImage } from '../lib/shareImage';
 import { Link, useParams } from 'react-router-dom';
 import { absoluteUrl, ShareButton } from '../components/Share';
 import { Empty, Icon, LiveBadge, StarButton, TeamBadge } from '../components/ui';
@@ -9,6 +13,8 @@ import { hasScore, matchDay, matchPhase, matchTime, sideLabel, type SideLabel } 
 export function MatchPage() {
   const { id } = useParams();
   const { snap, session } = useTournament();
+  const [post, setPost] = useState(false);
+  const content = useContent();
   const m = snap.matches.find((x) => x.id === id);
   const base = `/t/${snap.tournament.slug}`;
   if (!m) return <Empty>Utakmica ne postoji.</Empty>;
@@ -69,6 +75,17 @@ export function MatchPage() {
         text={`${snap.tournament.name}: ${home.name} – ${away.name}${hasScore(m) ? ` ${m.home_score}:${m.away_score}` : ''}`}
         url={absoluteUrl(`${base}/utakmica/${m.id}`)}
       />
+
+      {hasScore(m) && (
+        <button type="button" onClick={() => setPost(true)}
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-paper text-sm font-semibold ring-1 ring-line">
+          <Icon name="image" className="size-4" /> Slika rezultata za Instagram
+        </button>
+      )}
+      {post && (
+        <InstagramSheet title="Slika rezultata" fileBase={`cataleya-${(m.code ?? 'utakmica').toLowerCase()}-${m.id.slice(0, 6)}`}
+          make={async () => [await matchImage(snap, m, content ? activeSponsors(content) : [])]} onClose={() => setPost(false)} />
+      )}
 
       {canEdit && (
         <Link to={`${base}/zapisnik/${m.id}`} className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white/8 text-sm font-extrabold ring-1 ring-white/12">

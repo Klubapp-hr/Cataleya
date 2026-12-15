@@ -6,6 +6,7 @@ import { useTournament } from '../data/TournamentContext';
 import { ScorerList } from '../pages/Scorer';
 import { KnockoutTab } from './KnockoutTab';
 import { PinsTab } from './PinsTab';
+import { PostsTab } from './PostsTab';
 import { ScheduleTab } from './ScheduleTab';
 import { TeamsTab } from './TeamsTab';
 import { TournamentTab } from './TournamentTab';
@@ -17,6 +18,7 @@ const TABS = [
   ['momcadi', 'Momčadi'],
   ['turnir', 'Turnir'],
   ['pin', 'Tereni i PIN'],
+  ['objave', 'Instagram'],
 ] as const;
 
 type Tab = (typeof TABS)[number][0];
@@ -54,6 +56,7 @@ export function Admin() {
         {tab === 'momcadi' && <TeamsTab />}
         {tab === 'turnir' && <TournamentTab />}
         {tab === 'pin' && <PinsTab />}
+        {tab === 'objave' && <PostsTab />}
       </div>
 
       {source.mode === 'demo' && <DemoTools />}
