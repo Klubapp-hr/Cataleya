@@ -67,7 +67,10 @@ export function ChromeGate() {
   );
 }
 
-/** U Chromeu na mobitelu, dok aplikacija nije na početnom zaslonu: traka na vrhu. */
+/**
+ * Traka „Dodaj na početni zaslon”. Ne koristi se od 15. 12. 2026. (odluka Marka): web aplikacija je
+ * samo prijelazno rješenje, a konačna ide u App Store i Google Play. Ostaje ako zatreba.
+ */
 export function InstallBanner() {
   const [, tick] = useState(0);
   const [open, setOpen] = useState(false);

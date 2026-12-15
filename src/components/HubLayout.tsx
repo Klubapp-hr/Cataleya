@@ -6,7 +6,6 @@ import { useOrgSession } from '../data/follow';
 import { isNativeApp } from '../lib/native';
 import { isStandalone, pushSupport, readPrefs } from '../lib/push';
 import { SERIES } from '../lib/series';
-import { InstallBanner } from './ChromeGate';
 import { SponsorBar } from './SponsorStrip';
 import { Icon, TeamBadge } from './ui';
 
@@ -20,7 +19,6 @@ export function HubLayout() {
           Demo · podaci su samo na ovom uređaju
         </div>
       )}
-      <InstallBanner />
       <header className="app-header sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
         <div className="flex items-center gap-3">
           <NavLink to="/" className="flex min-w-0 items-center gap-3">

@@ -1,7 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTournament } from '../data/TournamentContext';
 import { source } from '../data/source';
-import { InstallBanner } from './ChromeGate';
 import { SponsorBar } from './SponsorStrip';
 import { Emblem, Icon } from './ui';
 
@@ -18,7 +17,6 @@ export function Layout() {
           Demo · podaci su samo na ovom uređaju
         </div>
       )}
-      <InstallBanner />
       <div className="sticky top-0 z-20">
         <header className="app-header px-3 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
           <div className="flex items-center gap-2.5">
