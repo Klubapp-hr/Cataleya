@@ -47,7 +47,9 @@ function provisionalFor(s: Snapshot, categoryId: string): Map<string, Provisiona
     out = provisionalTeams({
       groups: s.groups.filter((g) => g.category_id === categoryId),
       groupTeams: s.groupTeams.filter((gt) => gt.category_id === categoryId),
-      matches: s.matches.filter((x) => x.category_id === categoryId),
+      // Ždrijeb uživo: utakmice u tijeku računaju se s trenutnim rezultatom („kad bi sad završilo”).
+      matches: s.matches.filter((x) => x.category_id === categoryId).map((x) =>
+        x.status === 'live' && x.home_score != null && x.away_score != null ? { ...x, status: 'finished' as const } : x),
       settings: s.tournament,
     });
     byCat.set(categoryId, out);

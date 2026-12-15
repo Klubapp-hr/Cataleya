@@ -7,6 +7,7 @@ import { isNativeApp } from '../lib/native';
 import { isStandalone, pushSupport, readPrefs } from '../lib/push';
 import { SERIES } from '../lib/series';
 import { InstallBanner } from './ChromeGate';
+import { SponsorBar } from './SponsorStrip';
 import { Icon, TeamBadge } from './ui';
 
 /** Okvir za stranice Cataleya Cupa izvan jednog turnira (početna, vijesti, klubovi, organizacija…). */
@@ -36,7 +37,7 @@ export function HubLayout() {
           )}
         </div>
       </header>
-      <main className="flex-1 px-4 pb-28 pt-3">
+      <main className="flex-1 px-4 pb-36 pt-3">
         <Outlet />
       </main>
       <HubNav />
@@ -55,15 +56,16 @@ function HubNav() {
   ];
   const moreActive = !['/', ...SERIES.map((s) => `/turnir/${s.key}`)].includes(pathname);
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-pitch-950/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto grid max-w-xl grid-cols-5">
+    <nav className="fixed inset-x-0 bottom-0 z-30 bg-paper pb-[env(safe-area-inset-bottom)]">
+      <SponsorBar />
+      <div className="mx-auto grid max-w-xl grid-cols-5 border-t border-line">
         {items.map((it) => (
           <NavLink
             key={it.to}
             to={it.to}
             end={it.end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2.5 text-[11px] font-bold transition ${(it.to === '/vise' ? moreActive : isActive) ? 'text-brand-soft' : 'text-white/60'}`
+              `flex flex-col items-center gap-1 pb-2.5 pt-2 text-[12px] font-semibold transition ${(it.to === '/vise' ? moreActive : isActive) ? 'text-brand-soft' : 'text-muted'}`
             }
           >
             <Icon name={it.icon} className="size-[22px]" />

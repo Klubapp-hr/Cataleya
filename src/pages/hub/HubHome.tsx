@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ClubBadge, PageTitle } from '../../components/HubLayout';
-import { SponsorStrip } from '../../components/SponsorStrip';
 import { Empty, Icon, LiveBadge, SectionTitle } from '../../components/ui';
 import { publishedNews, useContent } from '../../data/content';
 import { useFollowedClubs } from '../../data/follow';
@@ -49,7 +48,6 @@ export function HubHome() {
     <div>
       {hero ? <Hero t={hero} liveCount={live[hero.id] ?? 0} /> : <Intro />}
 
-      <SponsorStrip />
 
       {liveVideo && (
         <>

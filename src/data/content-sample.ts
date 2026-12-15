@@ -9,7 +9,7 @@ export function sampleLogo(text: string, color: string, sub = ''): string {
     `<text x="80" y="${sub ? 50 : 58}" font-family="Arial,sans-serif" font-size="${text.length > 9 ? 19 : 24}" font-weight="800" fill="#1f2a24">${text}</text>` +
     (sub ? `<text x="81" y="72" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#6b7a71">${sub}</text>` : '') +
     `</svg>`;
-  return `data:image/svg+xml;base64,${btoa(svg)}`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 export const SAMPLE_SPONSORS: [string, string, string, 'glavni' | 'zlatni' | 'partner'][] = [

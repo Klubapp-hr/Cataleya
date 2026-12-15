@@ -39,6 +39,8 @@ function write(key: string, value: unknown): void {
 
 export function createDemoSource(): DataSource {
   let snap: Snapshot = read(KEY, demoSnapshot);
+  // Spremi početne podatke odmah, da ih se može mijenjati i iz drugih kartica.
+  write(KEY, snap);
   let pins: Pins = read(PINS_KEY, () => structuredClone(DEMO_PINS));
   let content: SiteContent = read(CONTENT_KEY, sampleContent);
   let inbox: ContactMessage[] = read(MESSAGES_KEY, () => []);

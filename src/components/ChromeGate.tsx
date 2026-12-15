@@ -12,6 +12,7 @@ import { Icon } from './ui';
 const SKIP = 'cataleya.chrome-gate-skip';
 const GUIDE = '/obavijesti';
 const HIDE = 'cataleya.chrome-hint-hidden-until';
+const SHOW_CHROME_HINT = false;
 
 /** Mobitel, ali nije Chrome (Samsung, Safari, Instagram, Facebook…): uputa preko cijelog zaslona. */
 export function ChromeGate() {
@@ -89,8 +90,9 @@ export function InstallBanner() {
   if (isNativeApp() || isStandalone() || !isMobile()) return null;
   const ios = isIos();
   if (!isChrome()) {
-    // Drugi preglednik: aplikacija radi, samo mirna preporuka za Chrome (može se zatvoriti na 7 dana).
-    if (hidden) return null;
+    // Odluka 15. 12. 2026.: u drugim preglednicima nema stalne trake; uputa za Chrome i početni zaslon
+    // pokazuje se tek kad roditelj dodirne „Obavijesti” (BrowserWarning na toj stranici).
+    if (!SHOW_CHROME_HINT || hidden) return null;
     return (
       <div className="flex items-center gap-3 border-b border-line bg-paper px-4 py-2 text-[12px] leading-tight">
         <Icon name="home" className="size-5 shrink-0 text-brand" />

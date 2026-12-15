@@ -1,124 +1,140 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MatchCard } from '../components/MatchCard';
-import { Empty, Icon, LiveBadge, SectionTitle, TeamBadge } from '../components/ui';
+import { Empty, Icon, LiveBadge, SectionTitle, StatusPill, TeamBadge } from '../components/ui';
 import { useTournament } from '../data/TournamentContext';
 import { finalRanking, matchOutcome } from '../lib/advancement';
 import type { Match, MatchStage } from '../lib/types';
 import { byTime, fieldName, matchTime, sideLabel, STAGE_LABEL, teamName } from '../lib/view';
 
 const ROUNDS: MatchStage[] = ['round_of_16', 'quarterfinal', 'semifinal', 'final'];
-const SLOT = 92; // visina jednog mjesta u prvom stupcu (px)
 
 export function Bracket() {
   const { snap, categoryId } = useTournament();
   const ko = snap.matches.filter((m) => m.category_id === categoryId && m.stage !== 'group').sort(byTime);
-  if (!ko.length) {
-    return <Empty>Utakmice nastavka još nisu upisane. Organizator ih dodaje kad bude poznat raspored.</Empty>;
-  }
   const brackets = [...new Set(ko.map((m) => m.bracket ?? ''))].sort();
-  const open = ko.some((m) => (!m.home_team_id && m.home_source) || (!m.away_team_id && m.away_source));
+  const [bracket, setBracket] = useState<string | null>(null);
+  const [stage, setStage] = useState<MatchStage | null>(null);
+  if (!ko.length) {
+    return <div className="mt-3"><Empty>Utakmice nastavka još nisu upisane. Organizator ih dodaje kad bude poznat raspored.</Empty></div>;
+  }
+  const b = bracket !== null && brackets.includes(bracket) ? bracket : brackets[0];
+  const mine = ko.filter((m) => (m.bracket ?? '') === b);
+  const rounds = ROUNDS.filter((r) => mine.some((m) => m.stage === r));
+  // Zadano: prva faza koja još nije odigrana do kraja.
+  const firstOpen = rounds.find((r) => mine.some((m) => m.stage === r && m.status !== 'finished')) ?? rounds[rounds.length - 1];
+  const st = stage && rounds.includes(stage) ? stage : firstOpen;
+  const open = mine.some((m) => (!m.home_team_id && m.home_source) || (!m.away_team_id && m.away_source));
+  const third = mine.filter((m) => m.stage === 'third_place');
+  const placement = mine.filter((m) => m.stage === 'placement');
+  const byCode = (x: Match, y: Match) => (x.code ?? '').localeCompare(y.code ?? '', 'hr', { numeric: true });
+  const list = mine.filter((m) => m.stage === st).sort(byCode);
+
+  // Parovi koji vode u istu sljedeću utakmicu idu zajedno, s oznakom kamo vode.
+  const nextOf = (m: Match) => (m.code ? ko.find((x) => x.home_source === `W:${m.code}` || x.away_source === `W:${m.code}`) ?? null : null);
+  const groups: { next: Match | null; items: Match[] }[] = [];
+  for (const m of list) {
+    const n = nextOf(m);
+    const last = groups[groups.length - 1];
+    if (last && n && last.next?.id === n.id) last.items.push(m);
+    else groups.push({ next: n, items: [m] });
+  }
+
   return (
     <div>
-      {open && (
-        <p className="mt-3 rounded-xl bg-white/6 px-3 py-2 text-[12px] leading-snug text-white/70">
-          Ime ispod oznake mjesta je <b className="text-white/90">trenutno stanje</b> po tablicama, nije konačno. Momčad se upiše kad njezina skupina završi.
-        </p>
+      <h1 className="heading mt-1 text-[28px] leading-8">Ždrijeb uživo</h1>
+      {brackets.length > 1 && (
+        <div className="mt-3 flex gap-1 rounded-xl bg-neutral p-1" role="tablist" aria-label="Turnir">
+          {brackets.map((x) => (
+            <button key={x || 'none'} type="button" role="tab" aria-selected={x === b} onClick={() => { setBracket(x); setStage(null); }}
+              className={`h-10 flex-1 rounded-[9px] text-[15px] font-semibold ${x === b ? 'bg-header-deep text-[#fff]' : 'text-muted'}`}>
+              {x ? `${x} turnir` : 'Ždrijeb'}
+            </button>
+          ))}
+        </div>
       )}
-      {brackets.map((b) => (
-        <BracketSection key={b || 'none'} title={b ? `${b} turnir` : 'Ždrijeb'} matches={ko.filter((m) => (m.bracket ?? '') === b)} />
-      ))}
+      {rounds.length > 0 && (
+        <div className="no-scrollbar -mx-4 mt-3 flex gap-5 overflow-x-auto px-4" role="tablist" aria-label="Faza">
+          {rounds.map((r) => (
+            <button key={r} type="button" role="tab" aria-selected={r === st} onClick={() => setStage(r)}
+              className={`flex shrink-0 flex-col gap-1.5 text-[15px] ${r === st ? 'font-semibold text-brand-soft' : 'font-medium text-muted'}`}>
+              {STAGE_LABEL[r]}
+              <span className={`h-[3px] rounded-full ${r === st ? 'bg-brand-soft' : 'bg-transparent'}`} />
+            </button>
+          ))}
+        </div>
+      )}
+      {open && <p className="mt-3 text-[14px] text-muted">Parovi se mijenjaju dok skupine igraju.</p>}
+
+      <div className="mt-3 space-y-3">
+        {groups.map((g, i) => (
+          <div key={i} className="space-y-2">
+            {g.items.map((m) => <PairCard key={m.id} match={m} />)}
+            {g.next && (
+              <Link to={`/t/${snap.tournament.slug}/utakmica/${g.next.id}`}
+                className="flex items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-brand-soft px-3 py-3 text-center text-[15px] font-semibold text-brand-soft">
+                {g.items.length > 1 ? `Pobjednici ${g.items.map((x) => x.code).join(' i ')}` : `Pobjednik ${g.items[0].code}`} → {g.next.code ?? STAGE_LABEL[g.next.stage]}
+                {matchTime(snap, g.next) ? <span className="font-medium">· {matchTime(snap, g.next)?.split(' – ')[0]}</span> : null}
+              </Link>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {third.length > 0 && (
+        <>
+          <SectionTitle>Za 3. mjesto</SectionTitle>
+          <div className="space-y-2">{third.map((m) => <MatchCard key={m.id} match={m} showPhase={false} />)}</div>
+        </>
+      )}
+      {placement.length > 0 && (
+        <>
+          <SectionTitle>Za plasman</SectionTitle>
+          <div className="space-y-2">{placement.map((m) => <MatchCard key={m.id} match={m} />)}</div>
+        </>
+      )}
     </div>
   );
 }
 
-function BracketSection({ title, matches: ko }: { title: string; matches: Match[] }) {
-  const byCode = (a: Match, b: Match) => (a.code ?? '').localeCompare(b.code ?? '', 'hr', { numeric: true });
-  const columns = ROUNDS.map((stage) => ({ stage, matches: ko.filter((m) => m.stage === stage).sort(byCode) })).filter((c) => c.matches.length);
-  const third = ko.filter((m) => m.stage === 'third_place');
-  const placement = ko.filter((m) => m.stage === 'placement');
-  const height = Math.max(1, ...columns.map((c) => c.matches.length)) * SLOT;
-
-  return (
-    <section>
-      {columns.length > 0 && (
-        <>
-          <SectionTitle>{title}</SectionTitle>
-          <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-2">
-            <div className="flex gap-0" style={{ minHeight: height + 28 }}>
-              {columns.map((col, ci) => (
-                <div key={col.stage} className={`flex shrink-0 flex-col ${columns.length === 1 ? "w-full" : "w-[196px]"}`}>
-                  <div className="mb-2 h-5 text-center text-[11px] font-extrabold tracking-wider text-brand-soft uppercase">
-                    {STAGE_LABEL[col.stage]}
-                  </div>
-                  <div className="flex flex-1 flex-col justify-around" style={{ height }}>
-                    {col.matches.map((m) => (
-                      <div key={m.id} className="relative flex items-center">
-                        {ci > 0 && <span className="absolute -left-3 top-1/2 h-px w-3 bg-brand/40" />}
-                        <BracketNode match={m} />
-                        {ci < columns.length - 1 && <span className="absolute -right-3 top-1/2 h-px w-3 bg-brand/40" />}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )).flatMap((el, i) => (i === 0 ? [el] : [<div key={`gap-${i}`} className="w-6 shrink-0" />, el]))}
-            </div>
-          </div>
-          {columns.length > 1 && <p className="mt-1 text-[11px] text-white/45">Povuci vodoravno za sljedeće krugove.</p>}
-        </>
-      )}
-
-      {third.length > 0 && (
-        <>
-          <SectionTitle>{title} · za 3. mjesto</SectionTitle>
-          <div className="space-y-3">{third.map((m) => <MatchCard key={m.id} match={m} showPhase={false} />)}</div>
-        </>
-      )}
-
-      {placement.length > 0 && (
-        <>
-          <SectionTitle>{title} · za plasman</SectionTitle>
-          <div className="space-y-3">{placement.map((m) => <MatchCard key={m.id} match={m} />)}</div>
-        </>
-      )}
-    </section>
-  );
-}
-
-function BracketNode({ match: m }: { match: Match }) {
+/** Par u ždrijebu: oznaka, termin i teren, dva mjesta (potvrđeno, privremeno ili nepoznato). */
+function PairCard({ match: m }: { match: Match }) {
   const { snap } = useTournament();
   const o = matchOutcome(m);
-  const time = matchTime(snap, m);
+  const time = matchTime(snap, m)?.split(' – ')[0];
   const field = fieldName(snap, m.field_id);
-  const sides = (['home', 'away'] as const).map((side) => {
-    const id = side === 'home' ? m.home_team_id : m.away_team_id;
-    return {
-      side, id, label: sideLabel(snap, m, side),
-      score: side === 'home' ? m.home_score : m.away_score,
-      pen: side === 'home' ? m.home_penalties : m.away_penalties,
-      won: !!o && o.winner === id,
-      lost: !!o && o.loser === id,
-    };
-  });
+  const played = m.status === 'live' || m.status === 'finished';
   return (
-    <Link to={`/t/${snap.tournament.slug}/utakmica/${m.id}`} className={`card block w-full overflow-hidden ${m.status === 'live' ? 'bloom-border' : ''}`}>
-      <div className="flex items-center justify-between gap-1 px-2.5 pt-1.5 text-[10px] font-bold text-white/55">
-        <span className="text-brand-soft/90">{m.code}</span>
-        {m.status === 'live' ? <LiveBadge /> : <span className="truncate">{[time?.split(' – ')[0], field].filter(Boolean).join(' · ')}</span>}
+    <Link to={`/t/${snap.tournament.slug}/utakmica/${m.id}`} className="card block overflow-hidden pb-1.5">
+      <div className="flex items-center gap-2 px-3 pb-1.5 pt-2.5">
+        <span className="flex-1 text-[16px] font-semibold">{m.code ?? STAGE_LABEL[m.stage]}</span>
+        {m.status === 'live' ? <LiveBadge /> : <span className="text-[14px] font-medium text-muted">{[time, field].filter(Boolean).join(' · ')}</span>}
       </div>
-      {sides.map((s) => (
-        <div key={s.side} className={`flex items-center gap-1.5 px-2.5 py-1 ${s.lost ? 'opacity-50' : ''}`}>
-          <span className={`min-w-0 flex-1 truncate text-[13px] ${s.label.known ? 'font-bold' : 'italic text-white/55'} ${s.won ? 'text-brand-soft' : ''}`}>
-            {s.label.name}
-            {s.label.provisional && (
-              <span className="block truncate text-[12px] font-bold not-italic text-white/80">
-                {s.label.provisional} <span className="font-semibold text-white/45">· trenutno</span>
+      <div className="space-y-1 px-1.5">
+        {(['home', 'away'] as const).map((side) => {
+          const id = side === 'home' ? m.home_team_id : m.away_team_id;
+          const label = sideLabel(snap, m, side);
+          const score = side === 'home' ? m.home_score : m.away_score;
+          const won = !!o && o.winner === id;
+          const lost = !!o && o.loser === id;
+          const state: 'ok' | 'prov' | 'none' = label.known ? 'ok' : label.provisional ? 'prov' : 'none';
+          const name = label.known ? label.name : label.provisional ?? label.name;
+          const sub = label.known ? null : label.provisional ? label.name : null;
+          return (
+            <div key={side}
+              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 ${state === 'prov' ? 'border border-dashed border-prov-line bg-prov-bg' : ''} ${lost ? 'opacity-55' : ''}`}>
+              {state === 'none' ? <span className="size-7 shrink-0 rounded-full border border-dashed border-line" /> : <TeamBadge name={name} size="size-7" />}
+              <span className="min-w-0 flex-1">
+                <span className={`block truncate text-[16px] leading-[21px] ${state === 'none' ? 'font-medium text-muted' : 'font-semibold'} ${won ? 'text-brand-soft' : ''}`}>{name}</span>
+                {sub && <span className="block truncate text-[13px] text-muted">{sub}</span>}
               </span>
-            )}
-          </span>
-          {s.pen != null && <span className="text-[10px] text-white/50">({s.pen})</span>}
-          <span className="w-4 text-right text-[14px] font-black tabular-nums">{s.score ?? ''}</span>
-        </div>
-      ))}
+              {played && score != null ? (
+                <span className={`display text-[28px] leading-8 ${won ? 'text-brand-soft' : ''}`}>{score}</span>
+              ) : state === 'ok' ? <StatusPill kind="ok" /> : state === 'prov' ? <StatusPill kind="prov" /> : null}
+            </div>
+          );
+        })}
+      </div>
     </Link>
   );
 }

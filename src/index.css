@@ -1,38 +1,51 @@
 @import 'tailwindcss';
-@import '@fontsource/montserrat/500.css';
-@import '@fontsource/montserrat/600.css';
-@import '@fontsource/montserrat/700.css';
-@import '@fontsource/montserrat/800.css';
-@import '@fontsource/montserrat/900.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
 
 /* Boje Cataleya Cupa (svijetli smjer, odluka 15. 12. 2026.): svijetla podloga, bijele kartice,
    tamnozeleni tekst; zelena s grba (#459967) u zaglavlju, logo je cvijet u duginim bojama.
    „white” je u ovoj aplikaciji boja TEKSTA (tamna); prava bijela površina je „paper”.
    Na tamnim i obojenim površinama (zaglavlje, gumbi, uživo, video) --color-white se vraća na bijelu. */
 @theme {
-  --font-sans: 'Montserrat', system-ui, sans-serif;
+  /* Dizajn iz Figme (15. 12. 2026.): Inter za tekst, Barlow Condensed za naslove i rezultate. */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
 
-  --color-pitch-950: #f3f6f3;
+  --color-pitch-950: #f4f7f5;
   --color-pitch-900: #ffffff;
   --color-pitch-850: #ffffff;
   --color-pitch-800: #eef3ef;
   --color-pitch-700: #e3ebe5;
   --color-pitch-600: #d5e2d8;
-  --color-ink: #10301d;
-  --color-line: rgb(16 48 29 / 0.1);
-  --color-white: #10301d;
+  --color-ink: #102d22;
+  --color-line: #dce6e0;
+  --color-white: #102d22;
+  --color-muted: #50665b;
   --color-paper: #ffffff;
   --color-header: #459967;
 
-  --color-brand: #2f7a4d;
-  --color-brand-deep: #286a42;
-  --color-brand-soft: #2f7a4d;
+  --color-brand: #17653e;
+  --color-brand-deep: #11502f;
+  --color-brand-soft: #17653e;
+  --color-header-deep: #21633f;
   --color-gold: #f2c230;
   --color-gold-soft: #f7d873;
   --color-bloom-pink: #ff4fa3;
   --color-bloom-violet: #a45be0;
   --color-bloom-cyan: #46d3f0;
-  --color-live: #ff3b5c;
+  --color-live: #b4232d;
+  --color-live-bg: #fff0f1;
+  --color-prov: #824900;
+  --color-prov-bg: #fff4d8;
+  --color-prov-line: #b77512;
+  --color-ok: #14633c;
+  --color-ok-bg: #e5f5eb;
+  --color-neutral: #edf2ef;
 }
 
 @layer base {
@@ -98,8 +111,16 @@
   }
 }
 
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 @utility heading {
-  @apply font-black uppercase tracking-wide;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.005em;
 }
 
 @utility no-scrollbar {
@@ -133,4 +154,9 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

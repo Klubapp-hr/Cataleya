@@ -2,7 +2,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTournament } from '../data/TournamentContext';
 import { source } from '../data/source';
 import { InstallBanner } from './ChromeGate';
-import { Chip, Emblem, Icon } from './ui';
+import { SponsorBar } from './SponsorStrip';
+import { Emblem, Icon } from './ui';
 
 export function Layout() {
   const { snap, session } = useTournament();
@@ -18,34 +19,33 @@ export function Layout() {
         </div>
       )}
       <InstallBanner />
-      <header className="app-header sticky top-0 z-20 border-b border-line bg-pitch-950/85 px-4 pb-2.5 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <NavLink to="/" aria-label="Svi turniri Cataleya Cupa" className="-ml-2 -mr-1 grid size-8 shrink-0 place-items-center rounded-full text-white/60">
-            <Icon name="back" className="size-5" />
-          </NavLink>
-          <NavLink to={base} className="flex min-w-0 items-center gap-3">
-            <Emblem className="size-11 drop-shadow-[0_0_12px_rgb(255_255_255_/_0.22)]" />
-            <div className="min-w-0 leading-none">
-              <div className="heading line-clamp-2 text-[17px] leading-tight">{snap.tournament.name}</div>
-              <div className="mt-1 truncate text-[11px] font-semibold tracking-[0.18em] text-white/60 uppercase">
-                {snap.tournament.place}
-              </div>
-            </div>
-          </NavLink>
-          {session ? (
-            <NavLink
-              to={session.role !== 'field' ? `${base}/admin` : `${base}/zapisnik`}
-              aria-label={session.role !== 'field' ? 'Uređivanje' : 'Zapisnik'}
-              className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30"
-            >
-              <Icon name={session.role !== 'field' ? 'edit' : 'whistle'} className="size-5" />
+      <div className="sticky top-0 z-20">
+        <header className="app-header px-3 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
+          <div className="flex items-center gap-2.5">
+            <NavLink to="/" aria-label="Svi turniri Cataleya Cupa" className="grid size-8 shrink-0 place-items-center rounded-full">
+              <Icon name="back" className="size-6" />
             </NavLink>
-          ) : null}
-        </div>
+            <NavLink to={base} className="flex min-w-0 flex-1 items-center gap-2.5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-paper">
+                <Emblem className="size-8" />
+              </span>
+              <span className="heading line-clamp-2 text-[22px] leading-6">{snap.tournament.name}</span>
+            </NavLink>
+            {session ? (
+              <NavLink
+                to={session.role !== 'field' ? `${base}/admin` : `${base}/zapisnik`}
+                aria-label={session.role !== 'field' ? 'Uređivanje' : 'Zapisnik'}
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30"
+              >
+                <Icon name={session.role !== 'field' ? 'edit' : 'whistle'} className="size-5" />
+              </NavLink>
+            ) : null}
+          </div>
+        </header>
         {!staff && <CategoryPicker />}
-      </header>
+      </div>
 
-      <main className="flex-1 px-4 pb-28 pt-3">
+      <main className="flex-1 px-4 pb-36 pt-3">
         <Outlet />
       </main>
 
@@ -56,37 +56,48 @@ export function Layout() {
 
 function CategoryPicker() {
   const { snap, categoryId, setCategoryId } = useTournament();
-  if (snap.categories.length < 2) {
-    const c = snap.categories[0];
-    return c ? <div className="mt-2 text-[12px] font-bold tracking-[0.2em] text-brand-soft uppercase">{c.name}</div> : null;
-  }
+  const cats = [...snap.categories].sort((a, b) => a.sort_order - b.sort_order);
+  if (!cats.length) return null;
   return (
-    <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
-      {[...snap.categories].sort((a, b) => a.sort_order - b.sort_order).map((c) => (
-        <Chip key={c.id} active={c.id === categoryId} onClick={() => setCategoryId(c.id)}>{c.name}</Chip>
-      ))}
-    </div>
+    <nav aria-label="Godišta" className="no-scrollbar flex overflow-x-auto border-b border-line bg-paper px-2">
+      {cats.map((c) => {
+        const on = c.id === categoryId;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => setCategoryId(c.id)}
+            aria-pressed={on}
+            className={`flex min-w-[72px] flex-1 flex-col items-center gap-2 pt-3 text-[17px] font-bold ${on ? 'text-brand-soft' : 'text-muted'}`}
+          >
+            <span className="whitespace-nowrap px-2">{c.name}</span>
+            <span className={`h-[3px] w-14 rounded-full ${on ? 'bg-brand-soft' : 'bg-transparent'}`} />
+          </button>
+        );
+      })}
+    </nav>
   );
 }
 
 function BottomNav({ base }: { base: string }) {
   const items = [
-    { to: base, icon: 'home', label: 'Početna', end: true },
+    { to: base, icon: 'home', label: 'Turnir', end: true },
     { to: `${base}/raspored`, icon: 'calendar', label: 'Raspored' },
     { to: `${base}/tablice`, icon: 'table', label: 'Tablice' },
     { to: `${base}/zdrijeb`, icon: 'bracket', label: 'Ždrijeb' },
     { to: `${base}/moje`, icon: 'star', label: 'Moje' },
   ];
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-pitch-950/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-      <div className="mx-auto grid max-w-xl grid-cols-5">
+    <nav className="fixed inset-x-0 bottom-0 z-30 bg-paper pb-[env(safe-area-inset-bottom)]">
+      <SponsorBar />
+      <div className="mx-auto grid max-w-xl grid-cols-5 border-t border-line">
         {items.map((it) => (
           <NavLink
             key={it.to}
             to={it.to}
             end={it.end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 py-2.5 text-[11px] font-bold transition ${isActive ? 'text-brand-soft' : 'text-white/55'}`
+              `flex flex-col items-center gap-1 pb-2.5 pt-2 text-[12px] font-semibold transition ${isActive ? 'text-brand-soft' : 'text-muted'}`
             }
           >
             {({ isActive }) => (

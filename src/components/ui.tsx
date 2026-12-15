@@ -9,14 +9,32 @@ export function Emblem({ className = 'size-10' }: { className?: string }) {
   return <img src={assetUrl(snap.tournament.logo_path) ?? '/logo.svg'} alt="" className={`${className} object-contain`} />;
 }
 
-/** Naslov odjeljka kao na plakatu: žuti tekst i crta. */
+/** Naslov odjeljka: podebljani tekst i tanka crta (dizajn iz Figme). */
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 mt-7 flex items-center gap-3 first:mt-2">
-      <h2 className="heading shrink-0 text-[15px] text-brand-soft">{children}</h2>
-      <span className="h-0.5 flex-1 rounded bg-brand/70" />
+    <div className="mb-3 mt-6 flex items-center gap-3 first:mt-2">
+      <h2 className="shrink-0 text-[19px] font-bold leading-6">{children}</h2>
+      <span className="h-px flex-1 bg-line" />
       {action}
     </div>
+  );
+}
+
+/** Stanje utakmice ili mjesta u ždrijebu. */
+export function StatusPill({ kind, children }: { kind: 'live' | 'prov' | 'ok'; children?: ReactNode }) {
+  const cls = {
+    live: 'bg-live-bg text-live',
+    prov: 'border border-dashed border-prov-line bg-prov-bg text-prov',
+    ok: 'bg-ok-bg text-ok',
+  }[kind];
+  const label = children ?? { live: 'Uživo', prov: 'Privremeno', ok: 'Potvrđeno' }[kind];
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-semibold leading-4 ${cls}`}>
+      {kind === 'live' && <span className="size-1.5 rounded-full bg-current animate-live" />}
+      {kind === 'prov' && <Icon name="clock" className="size-3.5" />}
+      {kind === 'ok' && <Icon name="check" className="size-3.5" />}
+      {label}
+    </span>
   );
 }
 
@@ -25,17 +43,12 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export function LiveBadge() {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-live px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white">
-      <span className="size-1.5 rounded-full bg-white animate-live" />
-      Uživo
-    </span>
-  );
+  return <StatusPill kind="live" />;
 }
 
 export function TeamBadge({ name, size = 'size-8' }: { name: string; size?: string }) {
   return (
-    <span className={`${size} grid shrink-0 place-items-center rounded-full bg-white/10 text-[11px] font-extrabold text-white/80 ring-1 ring-white/15`}>
+    <span className={`${size} grid shrink-0 place-items-center rounded-full bg-neutral text-[10px] font-semibold text-white ring-1 ring-line`}>
       {initials(name)}
     </span>
   );
@@ -95,6 +108,8 @@ const PATHS: Record<string, ReactNode> = {
   star: <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
   'star-fill': <path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  down: <path d="m6 9 6 6 6-6" />,
   share: <><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" /></>,
   pin: <><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
   back: <path d="M15 5 8 12l7 7" />,
