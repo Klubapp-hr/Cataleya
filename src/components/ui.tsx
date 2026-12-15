@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from 'react';
 import { Link } from 'react-router-dom';
-import { useTournament } from '../data/TournamentContext';
+import { useOptionalTournament, useTournament } from '../data/TournamentContext';
 import { assetUrl } from '../data/source';
 import { initials } from '../lib/view';
 
@@ -46,7 +46,13 @@ export function LiveBadge() {
   return <StatusPill kind="live" />;
 }
 
-export function TeamBadge({ name, size = 'size-8' }: { name: string; size?: string }) {
+/** Grb kluba momčadi (iz kluba ili momčadi); bez grba inicijali. */
+export function TeamBadge({ name, size = 'size-8', teamId }: { name: string; size?: string; teamId?: string | null }) {
+  const t = useOptionalTournament();
+  const team = t?.snap.teams.find((x) => (teamId ? x.id === teamId : x.name === name));
+  const club = team?.club_id ? t?.snap.clubs.find((c) => c.id === team.club_id) : undefined;
+  const logo = assetUrl(team?.logo_path ?? club?.logo_path ?? null);
+  if (logo) return <img src={logo} alt="" loading="eager" className={`${size} shrink-0 object-contain`} />;
   return (
     <span className={`${size} grid shrink-0 place-items-center rounded-full bg-neutral text-[10px] font-semibold text-white ring-1 ring-line`}>
       {initials(name)}

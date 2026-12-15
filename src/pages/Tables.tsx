@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Empty, SectionTitle } from '../components/ui';
+import { Empty, SectionTitle, TeamBadge } from '../components/ui';
 import { useTournament } from '../data/TournamentContext';
 import { parseSource } from '../lib/advancement';
 import { computeGroupTable, rankAcrossGroups } from '../lib/standings';
@@ -67,8 +67,9 @@ export function Tables() {
                           </span>
                         </td>
                         <td className="py-2 pr-1">
-                          <Link to={`${base}/momcad/${r.teamId}`} className="flex items-center gap-1">
-                            <span className="text-[13.5px] leading-tight font-bold">{teamName(snap, r.teamId)}</span>
+                          <Link to={`${base}/momcad/${r.teamId}`} className="flex items-center gap-2">
+                            <TeamBadge name={teamName(snap, r.teamId) ?? ''} teamId={r.teamId} size="size-6" />
+                            <span className="text-[14px] leading-tight font-semibold">{teamName(snap, r.teamId)}</span>
                             {r.needsLot && table.complete && <span className="shrink-0 text-brand-soft" title="Potreban ždrijeb">*</span>}
                           </Link>
                         </td>

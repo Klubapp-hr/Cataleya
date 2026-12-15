@@ -49,7 +49,7 @@ function TeamRow({ label, teamId, winner, score, pen, show }: {
 }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
-      {label.known ? <TeamBadge name={label.name} size="size-7" /> : <span className="size-7 shrink-0 rounded-full border border-dashed border-line" />}
+      {label.known ? <TeamBadge name={label.name} teamId={teamId} size="size-7" /> : <span className="size-7 shrink-0 rounded-full border border-dashed border-line" />}
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-[16px] leading-[21px] ${label.known ? 'font-semibold' : 'font-medium text-muted'}`}>{label.name}</span>
         {label.provisional && (
