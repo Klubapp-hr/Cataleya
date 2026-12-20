@@ -1,12 +1,15 @@
 # Stanje
 
-Ažurirano: 15. 12. 2026. (Claude, TEAM)
+Ažurirano: 20. 12. 2026. (Claude, TEAM)
 
-- **Uživo:** https://cataleya.klubapp.hr – od 15. 12. 2026. svijetli izgled, otvara se u svakom pregledniku (traka preporučuje Chrome), ključić za prijavu u „Više”.
+- **Kod:** GitHub `Klubapp-hr/Cataleya` (stara adresa `brazzadevelopment/cataleya` samo preusmjerava), grana `main` (= `cataleya-hub`).
+- **Uživo:** https://cataleya.klubapp.hr – svijetli izgled, otvara se u svakom pregledniku, bez trake „Dodaj na početni zaslon” (aplikacija kasnije ide u App Store i Google Play). Ključić za prijavu u „Više”.
   Stara adresa cataleya-seven.vercel.app više ne radi.
-- **Trenutno:** dogovor nove verzije za 2027. – `docs/PRD.md`. Codex i Gemini dali mišljenja (Disk `CLAUDE/Pregledi/cataleya-plan-2026-12-14/`).
-- **Dizajn:** Figma „Cataleya Cup – dizajn” (https://www.figma.com/design/xY9r320cnDXr9Jt8VR8xrs): osnove, dijelovi, ekrani Turnir uživo i Ždrijeb uživo, Indoor objave i QR plakat. Ekrani Turnir uživo i Ždrijeb uživo preneseni u aplikaciju 15. 12. (fontovi Inter + Barlow Condensed, traka sponzora iznad izbornika, ždrijeb računa i utakmice u tijeku).
-- **Slike za Instagram (15. 12.):** Uređivanje → Instagram (rezultati dana po danu i godištu, karusel po 7 utakmica; svaka utakmica posebno, finale s pobjednikom) i na stranici utakmice „Slika rezultata za Instagram”. Crta se u pregledniku (`src/lib/shareImage.ts`).
-- **Sljedeće:** ždrijeb i tablice uživo (privremeno s utakmicama u tijeku), struktura vikend/lokacija/teren/polovica, sponzori po turniru, engleski jezik, QR na teren; prvi ekran turnira (uživo i sljedeće utakmice na vrhu).
-- **Čeka Marka:** Grokov odgovor, vikendi i kategorije Indoora, zapisničar po polovici ili terenu, pravila turnira, sponzori Indoora.
-- **U bazi su probni podaci:** Indoor 2027 (15.–31. 1. 2027., 3 vikenda, godišta 2014.–2019., 72 ekipe iz 30 klubova Zadarske županije s grbovima iz KlubAppa; format prema Indooru 2026, 023.hr), Proljeće 2027 (izmišljene momčadi), vijesti, 6 mjesta „vaš logo ovdje”. Grbova nema za NŠK Podgradina i NK Zrmanja.
+- **Cilj:** jedna besplatna aplikacija za sve turnire Cataleya Cupa (Indoor, Proljeće, Jesen) – `docs/PRD.md`.
+- **Dizajn:** Figma „Cataleya Cup – dizajn” (https://www.figma.com/design/xY9r320cnDXr9Jt8VR8xrs): osnove, dijelovi, ekrani Turnir uživo i Ždrijeb uživo (preneseni u aplikaciju 15. 12.), Indoor objave i QR plakat.
+- **Gotovo 15.–20. 12.:** novi prvi ekran turnira (uživo i sljedeće), ždrijeb uživo računa i utakmice u tijeku, traka sponzora iznad izbornika,
+  grbovi u karticama/ždrijebu/tablicama, slike za Instagram (Uređivanje → Instagram: rezultati dana po danu i godištu, karusel po 7; svaka utakmica, finale s pobjednikom; gumb na stranici utakmice; `src/lib/shareImage.ts`).
+- **Indoor 2027 u bazi (probno):** 15.–31. 1. 2027., Školska dvorana Sv. Filip i Jakov, po godištima 2014./15., 2016./17., 2018./19. (potvrdio Marko 20. 12.),
+  72 ekipe iz 30 klubova Zadarske županije s grbovima; format prema Indooru 2026 (023.hr). Grbova nema za NŠK Podgradina i NK Zrmanja. Proljeće 2027 ima izmišljene momčadi.
+- **Sljedeće:** struktura vikend/lokacija/teren/polovica, sponzori po turniru, engleski jezik, QR na teren, Tablice/Raspored/Moje u novom izgledu.
+- **Čeka Marka:** Grokov odgovor, prave prijave za Indoor, zapisničar po polovici ili terenu, pravila turnira (ispadanje), sponzori i logotipi, grbovi Podgradine i Zrmanje.
