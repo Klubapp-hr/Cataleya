@@ -28,10 +28,10 @@ export function Mine() {
         <>
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
             {favTeams.map((t) => (
-              <Link key={t.id} to={`${base}/momcad/${t.id}`} className="flex shrink-0 items-center gap-1.5 rounded-full bg-brand/12 py-1 pl-1.5 pr-1 ring-1 ring-brand/35">
-                <TeamBadge name={t.name} size="size-7" />
-                <span className="text-[13px] font-bold">{t.name}</span>
-                <StarButton teamId={t.id} className="size-7 [&_svg]:size-4" />
+              <Link key={t.id} to={`${base}/momcad/${t.id}`} className="flex shrink-0 items-center gap-2 rounded-full bg-brand/12 py-1 pl-2 pr-1 ring-1 ring-brand/35">
+                <TeamBadge name={t.name} size="size-8" />
+                <span className="text-t2 font-bold">{t.name}</span>
+                <StarButton teamId={t.id} className="size-8 [&_svg]:size-4" />
               </Link>
             ))}
           </div>
@@ -39,10 +39,10 @@ export function Mine() {
           <div className="mt-4"><NotificationsCard /></div>
 
           <SectionTitle>Sljedeće</SectionTitle>
-          {coming.length ? <div className="space-y-3">{coming.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Nema više zakazanih utakmica.</Empty>}
+          {coming.length ? <div className="space-y-2">{coming.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Nema više zakazanih utakmica.</Empty>}
 
           <SectionTitle>Odigrane</SectionTitle>
-          {played.length ? <div className="space-y-3">{played.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Još nema odigranih utakmica.</Empty>}
+          {played.length ? <div className="space-y-2">{played.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Još nema odigranih utakmica.</Empty>}
 
           <SectionTitle>Prati još jedan klub</SectionTitle>
           <PickTeams />
@@ -57,11 +57,11 @@ function PickTeams() {
   const teams = snap.teams.filter((t) => t.category_id === categoryId && !favorites.has(t.id)).sort((a, b) => a.name.localeCompare(b.name, 'hr'));
   if (!teams.length) return null;
   return (
-    <div className="card mt-3 divide-y divide-line">
+    <div className="card mt-4 divide-y divide-line">
       {teams.map((t) => (
-        <div key={t.id} className="flex items-center gap-3 py-1.5 pl-3.5 pr-2">
-          <TeamBadge name={t.name} size="size-7" />
-          <span className="flex-1 text-[14px] font-semibold">{t.name}</span>
+        <div key={t.id} className="flex items-center gap-2 py-2 pl-4 pr-2">
+          <TeamBadge name={t.name} size="size-8" />
+          <span className="flex-1 text-t2 font-semibold">{t.name}</span>
           <StarButton teamId={t.id} />
         </div>
       ))}

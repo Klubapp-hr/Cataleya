@@ -38,7 +38,7 @@ export function Contact() {
       <PageTitle sub="Prijava kluba, pitanje o turniru ili sponzorstvu.">Kontakt</PageTitle>
 
       {(s.email || s.phone || s.instagram || s.website || s.youtube) && (
-        <div className="card mt-3 divide-y divide-line">
+        <div className="card mt-4 divide-y divide-line">
           {s.email && <RowLink href={`mailto:${s.email}`} icon="mail" title={s.email} sub="E-mail" />}
           {s.phone && <RowLink href={`tel:${s.phone.replace(/\s/g, '')}`} icon="phone" title={s.phone} sub="Telefon" />}
           {s.instagram && <RowLink href={s.instagram} icon="image" title="Instagram" sub={s.instagram.replace(/^https?:\/\/(www\.)?/, '')} />}
@@ -48,15 +48,15 @@ export function Contact() {
       )}
 
       {sent ? (
-        <div className="card mt-5 p-5 text-center">
+        <div className="card mt-6 p-6 text-center">
           <Icon name="check" className="mx-auto size-10 text-brand-soft" />
-          <div className="mt-2 font-extrabold">Poruka je poslana</div>
-          <p className="mt-1 text-[13px] text-white/70">Odgovorit ćemo na e-mail koji ste upisali.</p>
-          <button type="button" onClick={() => setSent(false)} className="mt-4 text-[13px] font-bold underline">Pošalji novu poruku</button>
+          <div className="mt-2 font-bold">Poruka je poslana</div>
+          <p className="mt-1 text-t2 text-white/70">Odgovorit ćemo na e-mail koji ste upisali.</p>
+          <button type="button" onClick={() => setSent(false)} className="mt-4 text-t2 font-bold underline">Pošalji novu poruku</button>
         </div>
       ) : (
-        <form onSubmit={submit} className="mt-5 space-y-3">
-          <h2 className="heading text-[15px] text-brand-soft">Pošaljite poruku</h2>
+        <form onSubmit={submit} className="mt-6 space-y-4">
+          <h2 className="heading text-t3 text-brand-soft">Pošaljite poruku</h2>
           <Field label="Ime i prezime">
             <Input id="kontakt-ime" value={form.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required maxLength={120} />
           </Field>
@@ -71,12 +71,12 @@ export function Contact() {
           </Field>
           {/* Zamka za robote: ljudi ovo polje ne vide. */}
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden value={form.website} onChange={(e) => set('website', e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" name="website" />
-          <label className="flex items-start gap-3 text-[13px] leading-relaxed text-white/80">
-            <input id="kontakt-privola" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#2f7a4d]" />
+          <label className="flex items-start gap-2 text-t2 leading-relaxed text-white/80">
+            <input id="kontakt-privola" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-1 size-5 shrink-0 accent-[#2f7a4d]" />
             <span>Pristajem da organizator spremi moje ime, e-mail i telefon samo radi odgovora na ovu poruku. <Link to="/privatnost" className="font-bold underline">Privatnost</Link></span>
           </label>
-          {error && <p className="text-[13px] font-bold text-[#ffd0d8]">{error}</p>}
-          <button type="submit" disabled={busy || !form.consent} className="min-h-12 w-full rounded-xl bg-brand px-4 text-sm font-extrabold text-white disabled:opacity-50">
+          {error && <p className="text-t2 font-bold text-[#ffd0d8]">{error}</p>}
+          <button type="submit" disabled={busy || !form.consent} className="min-h-12 w-full rounded-xl bg-brand px-4 text-t2 font-bold text-white disabled:opacity-50">
             {busy ? 'Šaljem…' : 'Pošalji poruku'}
           </button>
         </form>

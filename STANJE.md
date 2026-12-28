@@ -1,7 +1,8 @@
 # Stanje
 
-Ažurirano: 20. 12. 2026. (Claude, TEAM)
+Ažurirano: 28. 12. 2026. (Claude)
 
+- **U tijeku, nije objavljeno:** grana `redizajn-sest-nacela` – novi izgled po `docs/DESIGN.md` (početna, turnir, utakmica, momčad, raspored, tablice; ostali ekrani samo razmaci i slova). Baza, pravila i server nisu mijenjani. Čeka Markov „da” za spajanje u `main`.
 - **Kod:** GitHub `Klubapp-hr/Cataleya` (stara adresa `brazzadevelopment/cataleya` samo preusmjerava), grana `main` (= `cataleya-hub`).
 - **Uživo:** https://cataleya.klubapp.hr – svijetli izgled, otvara se u svakom pregledniku, bez trake „Dodaj na početni zaslon” (aplikacija kasnije ide u App Store i Google Play). Ključić za prijavu u „Više”.
   Stara adresa cataleya-seven.vercel.app više ne radi.

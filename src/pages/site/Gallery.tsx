@@ -23,7 +23,7 @@ export function Lightbox({ list, index, onClose }: { list: GalleryItem[]; index:
         setX0(null);
       }}
     >
-      <div className="flex items-center px-3 py-2 text-[13px] font-bold text-white/70">
+      <div className="flex items-center px-4 py-2 text-t2 font-bold text-white/70">
         {i + 1} / {list.length}
         <button type="button" onClick={onClose} aria-label="Zatvori" className="ml-auto grid size-10 place-items-center rounded-full bg-white/10 text-white">
           <Icon name="x" className="size-5" />
@@ -38,7 +38,7 @@ export function Lightbox({ list, index, onClose }: { list: GalleryItem[]; index:
           </>
         )}
       </div>
-      {item.caption && <p className="px-4 py-3 text-center text-[14px] text-white/85">{item.caption}</p>}
+      {item.caption && <p className="px-4 py-4 text-center text-t2 text-white/85">{item.caption}</p>}
     </div>
   );
 }
@@ -52,7 +52,7 @@ export function Gallery() {
     <div>
       <PageTitle sub={list.length ? `${list.length} fotografija` : undefined}>Galerija</PageTitle>
       {list.length ? (
-        <div className="mt-3 grid grid-cols-3 gap-1.5">
+        <div className="mt-4 grid grid-cols-3 gap-2">
           {list.map((g, i) => (
             <button key={g.id} type="button" onClick={() => setOpen(i)} className="aspect-square overflow-hidden rounded-lg bg-white/10">
               <img src={assetUrl(g.image_path) ?? ''} alt={g.caption ?? ''} className="size-full object-cover" />
@@ -60,7 +60,7 @@ export function Gallery() {
           ))}
         </div>
       ) : (
-        <div className="mt-3"><Empty>Fotografije s turnira stižu uskoro.</Empty></div>
+        <div className="mt-4"><Empty>Fotografije s turnira stižu uskoro.</Empty></div>
       )}
       {open !== null && <Lightbox list={list} index={open} onClose={() => setOpen(null)} />}
     </div>

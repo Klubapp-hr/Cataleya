@@ -12,8 +12,8 @@ export function Emblem({ className = 'size-10' }: { className?: string }) {
 /** Naslov odjeljka: podebljani tekst i tanka crta (dizajn iz Figme). */
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 mt-6 flex items-center gap-3 first:mt-2">
-      <h2 className="shrink-0 text-[19px] font-bold leading-6">{children}</h2>
+    <div className="mb-4 mt-6 flex items-center gap-2 first:mt-2">
+      <h2 className="shrink-0 text-t4 font-bold leading-6">{children}</h2>
       <span className="h-px flex-1 bg-line" />
       {action}
     </div>
@@ -29,17 +29,17 @@ export function StatusPill({ kind, children }: { kind: 'live' | 'prov' | 'ok'; c
   }[kind];
   const label = children ?? { live: 'Uživo', prov: 'Privremeno', ok: 'Potvrđeno' }[kind];
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-semibold leading-4 ${cls}`}>
-      {kind === 'live' && <span className="size-1.5 rounded-full bg-current animate-live" />}
-      {kind === 'prov' && <Icon name="clock" className="size-3.5" />}
-      {kind === 'ok' && <Icon name="check" className="size-3.5" />}
+    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-t1 font-semibold leading-4 ${cls}`}>
+      {kind === 'live' && <span className="size-2 rounded-full bg-current animate-live" />}
+      {kind === 'prov' && <Icon name="clock" className="size-4" />}
+      {kind === 'ok' && <Icon name="check" className="size-4" />}
       {label}
     </span>
   );
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="card px-4 py-6 text-center text-sm text-white/60">{children}</p>;
+  return <p className="card px-4 py-6 text-center text-t2 text-muted">{children}</p>;
 }
 
 export function LiveBadge() {
@@ -47,14 +47,14 @@ export function LiveBadge() {
 }
 
 /** Grb kluba momčadi (iz kluba ili momčadi); bez grba inicijali. */
-export function TeamBadge({ name, size = 'size-8', teamId }: { name: string; size?: string; teamId?: string | null }) {
+export function TeamBadge({ name, size = 'size-8', teamId, className = 'text-t1' }: { name: string; size?: string; teamId?: string | null; className?: string }) {
   const t = useOptionalTournament();
   const team = t?.snap.teams.find((x) => (teamId ? x.id === teamId : x.name === name));
   const club = team?.club_id ? t?.snap.clubs.find((c) => c.id === team.club_id) : undefined;
   const logo = assetUrl(team?.logo_path ?? club?.logo_path ?? null);
-  if (logo) return <img src={logo} alt="" loading="eager" className={`${size} shrink-0 object-contain`} />;
+  if (logo) return <img src={logo} alt="" loading="eager" className={`${size} shrink-0 rounded-full object-contain ${className}`} />;
   return (
-    <span className={`${size} grid shrink-0 place-items-center rounded-full bg-neutral text-[10px] font-semibold text-white ring-1 ring-line`}>
+    <span className={`${size} grid shrink-0 place-items-center rounded-full bg-neutral font-semibold text-ink ring-1 ring-line ${className}`}>
       {initials(name)}
     </span>
   );
@@ -73,7 +73,7 @@ export function StarButton({ teamId, className = '' }: { teamId: string; classNa
       }}
       aria-pressed={on}
       aria-label={on ? 'Prestani pratiti klub' : 'Prati klub'}
-      className={`grid size-9 shrink-0 place-items-center rounded-full transition active:scale-90 ${on ? 'text-gold' : 'text-white/35 hover:text-white/70'} ${className}`}
+      className={`grid size-10 shrink-0 place-items-center rounded-full transition active:scale-90 ${on ? 'text-gold' : 'text-muted hover:text-white/70'} ${className}`}
     >
       <Icon name={on ? 'star-fill' : 'star'} className="size-5" />
     </button>
@@ -92,7 +92,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition active:scale-[0.98] disabled:opacity-40 ${styles} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-t2 font-bold transition active:scale-[0.98] disabled:opacity-40 ${styles} ${className}`}
     >
       {children}
     </button>
@@ -100,7 +100,7 @@ export function Button({
 }
 
 export function Chip({ active, children, onClick, to }: { active?: boolean; children: ReactNode; onClick?: () => void; to?: string }) {
-  const cls = `inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[13px] font-bold transition ${
+  const cls = `inline-flex h-10 shrink-0 items-center rounded-full px-4 text-t2 font-bold transition ${
     active ? 'bg-brand text-white' : 'bg-white/8 text-white/80 ring-1 ring-white/12 hover:bg-white/14'
   }`;
   return to ? <Link to={to} className={cls}>{children}</Link> : <button type="button" onClick={onClick} className={cls}>{children}</button>;

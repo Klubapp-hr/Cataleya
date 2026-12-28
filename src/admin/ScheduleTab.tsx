@@ -32,15 +32,15 @@ export function ScheduleTab() {
           <SectionTitle>{d === 'tbd' ? 'Bez termina' : dayLabel(d)}</SectionTitle>
           <div className="card divide-y divide-line">
             {list.map((m) => (
-              <button key={m.id} type="button" onClick={() => setEditing(m)} className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left">
-                <div className="w-[74px] shrink-0 text-[12px] font-bold leading-tight text-white/70">
+              <button key={m.id} type="button" onClick={() => setEditing(m)} className="flex w-full items-center gap-2 px-4 py-2 text-left">
+                <div className="w-[74px] shrink-0 text-t1 font-bold leading-tight text-white/70">
                   {matchTime(snap, m)?.split(' – ')[0] ?? '—'}
-                  <div className="font-semibold text-white/45">{fieldName(snap, m.field_id) ?? ''}</div>
+                  <div className="font-semibold text-muted">{fieldName(snap, m.field_id) ?? ''}</div>
                 </div>
-                <div className="min-w-0 flex-1 text-[13px] leading-snug">
+                <div className="min-w-0 flex-1 text-t2 leading-snug">
                   <div className="truncate font-bold">{sideLabel(snap, m, 'home').name}</div>
                   <div className="truncate font-bold">{sideLabel(snap, m, 'away').name}</div>
-                  <div className="truncate text-[11px] text-brand-soft/80">{matchPhase(snap, m)}</div>
+                  <div className="truncate text-t1 text-brand-soft/80">{matchPhase(snap, m)}</div>
                 </div>
                 <Icon name="edit" className="size-4 shrink-0 text-white/40" />
               </button>

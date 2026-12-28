@@ -29,14 +29,14 @@ export function Schedule() {
         {unscheduled.length > 0 && <Chip active={day === 'tbd'} onClick={() => setDay('tbd')}>Nastavak</Chip>}
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-2">
         <Select value={field} onChange={setField} label="Svi tereni" options={snap.fields.filter((f) => all.some((m) => m.field_id === f.id)).map((f) => [f.id, f.name])} />
         <Select value={team} onChange={setTeam} label="Sve momčadi" options={teams.map((t) => [t.id, t.name])} />
       </div>
 
       <SectionTitle>{day === 'tbd' ? 'Termin još nije poznat' : dayLabel(day)}</SectionTitle>
       {shown.length ? (
-        <div className="space-y-3">{shown.map((m) => <MatchCard key={m.id} match={m} />)}</div>
+        <div className="space-y-2">{shown.map((m) => <MatchCard key={m.id} match={m} />)}</div>
       ) : (
         <Empty>Nema utakmica za odabrani filter.</Empty>
       )}
@@ -49,9 +49,10 @@ export function Select({ value, onChange, label, options }: {
 }) {
   return (
     <select
+      aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-11 w-full min-w-0 truncate rounded-xl bg-white/8 px-3 text-[13px] font-bold text-white ring-1 ring-white/12"
+      className="h-12 w-full min-w-0 truncate rounded-xl bg-white/8 px-4 text-t2 font-bold text-white ring-1 ring-white/12"
     >
       <option value="">{label}</option>
       {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}

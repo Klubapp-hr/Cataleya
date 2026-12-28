@@ -38,14 +38,14 @@ export function Admin() {
   return (
     <div>
       <div className="flex items-center gap-2">
-        <h1 className="heading text-lg">Uređivanje</h1>
-        {session.role === 'owner' && <Link to="/organizacija" className="ml-auto text-[12px] font-bold text-brand-soft">Organizacija</Link>}
-        <Link to={base} className={`${session.role === 'owner' ? '' : 'ml-auto '}text-[12px] font-bold text-white/55`}>Pogled gledatelja</Link>
-        <button type="button" onClick={() => setSession(null)} className="inline-flex h-9 items-center gap-1 pl-2 text-[12px] font-bold text-white/55">
+        <h1 className="heading text-t4">Uređivanje</h1>
+        {session.role === 'owner' && <Link to="/organizacija" className="ml-auto text-t1 font-bold text-brand-soft">Organizacija</Link>}
+        <Link to={base} className={`${session.role === 'owner' ? '' : 'ml-auto '}text-t1 font-bold text-muted`}>Pogled gledatelja</Link>
+        <button type="button" onClick={() => setSession(null)} className="inline-flex h-10 items-center gap-1 pl-2 text-t1 font-bold text-muted">
           <Icon name="logout" className="size-4" /> Odjava
         </button>
       </div>
-      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {TABS.map(([k, l]) => <Chip key={k} active={tab === k} onClick={() => choose(k)}>{l}</Chip>)}
       </div>
 
@@ -69,13 +69,13 @@ function DemoTools() {
   const { reload } = useTournament();
   return (
     <div className="card mt-10 border-bloom-violet/40 p-4">
-      <h2 className="heading text-sm text-bloom-cyan">Demo</h2>
-      <p className="mt-1 text-[12px] text-white/60">Samo za isprobavanje. Podaci su spremljeni samo u ovom pregledniku.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="h-10 rounded-xl bg-white/8 px-3 text-[13px] font-bold ring-1 ring-white/12" onClick={async () => { source.fillDemoResults?.(); await reload(); }}>
+      <h2 className="heading text-t2 text-bloom-cyan">Demo</h2>
+      <p className="mt-1 text-t1 text-muted">Samo za isprobavanje. Podaci su spremljeni samo u ovom pregledniku.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" className="h-10 rounded-xl bg-white/8 px-4 text-t2 font-bold ring-1 ring-white/12" onClick={async () => { source.fillDemoResults?.(); await reload(); }}>
           Izmisli rezultate skupina
         </button>
-        <button type="button" className="h-10 rounded-xl bg-white/8 px-3 text-[13px] font-bold ring-1 ring-white/12" onClick={async () => { if (confirm('Vratiti početne podatke?')) { source.reset?.(); await reload(); } }}>
+        <button type="button" className="h-10 rounded-xl bg-white/8 px-4 text-t2 font-bold ring-1 ring-white/12" onClick={async () => { if (confirm('Vratiti početne podatke?')) { source.reset?.(); await reload(); } }}>
           Vrati početno stanje
         </button>
       </div>

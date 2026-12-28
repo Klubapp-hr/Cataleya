@@ -9,41 +9,38 @@ export function Layout() {
   const base = `/t/${snap.tournament.slug}`;
   const { pathname } = useLocation();
   const staff = pathname.startsWith(`${base}/admin`) || pathname.startsWith(`${base}/zapisnik`);
+  const picker = !staff && snap.categories.length > 0;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
+    <div className={`flex min-h-dvh flex-col ${picker ? '[--zaglavlje:calc(env(safe-area-inset-top)+112px)]' : '[--zaglavlje:calc(env(safe-area-inset-top)+64px)]'}`}>
       {source.mode === 'demo' && (
-        <div className="bg-bloom-violet/90 px-4 py-1 text-center text-[11px] font-bold uppercase tracking-wider">
-          Demo · podaci su samo na ovom uređaju
-        </div>
+        <div className="on-color bg-ink px-4 py-1 text-center text-t1 font-semibold text-white">Demo: podaci su samo na ovom uređaju</div>
       )}
-      <div className="sticky top-0 z-20">
-        <header className="app-header px-3 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
-          <div className="flex items-center gap-2.5">
-            <NavLink to="/" aria-label="Svi turniri Cataleya Cupa" className="grid size-8 shrink-0 place-items-center rounded-full">
-              <Icon name="back" className="size-6" />
+      <header className="app-header sticky top-0 z-20 pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex h-16 max-w-xl items-center gap-2 px-4">
+          <NavLink to="/" aria-label="Svi turniri Cataleya Cupa" className="-ml-2 grid size-10 shrink-0 place-items-center rounded-full">
+            <Icon name="back" className="size-6" />
+          </NavLink>
+          <NavLink to={base} className="flex min-w-0 flex-1 items-center gap-2">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-paper">
+              <Emblem className="size-8" />
+            </span>
+            <span className="heading line-clamp-2 text-t4">{snap.tournament.name}</span>
+          </NavLink>
+          {session ? (
+            <NavLink
+              to={session.role !== 'field' ? `${base}/admin` : `${base}/zapisnik`}
+              aria-label={session.role !== 'field' ? 'Uređivanje' : 'Zapisnik'}
+              className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30"
+            >
+              <Icon name={session.role !== 'field' ? 'edit' : 'whistle'} className="size-5" />
             </NavLink>
-            <NavLink to={base} className="flex min-w-0 flex-1 items-center gap-2.5">
-              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-paper">
-                <Emblem className="size-8" />
-              </span>
-              <span className="heading line-clamp-2 text-[22px] leading-6">{snap.tournament.name}</span>
-            </NavLink>
-            {session ? (
-              <NavLink
-                to={session.role !== 'field' ? `${base}/admin` : `${base}/zapisnik`}
-                aria-label={session.role !== 'field' ? 'Uređivanje' : 'Zapisnik'}
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/30"
-              >
-                <Icon name={session.role !== 'field' ? 'edit' : 'whistle'} className="size-5" />
-              </NavLink>
-            ) : null}
-          </div>
-        </header>
-        {!staff && <CategoryPicker />}
-      </div>
+          ) : null}
+        </div>
+        {picker && <CategoryPicker />}
+      </header>
 
-      <main className="flex-1 px-4 pb-36 pt-3">
+      <main className="mx-auto w-full max-w-xl flex-1 px-4 pb-36 pt-4">
         <Outlet />
       </main>
 
@@ -57,7 +54,7 @@ function CategoryPicker() {
   const cats = [...snap.categories].sort((a, b) => a.sort_order - b.sort_order);
   if (!cats.length) return null;
   return (
-    <nav aria-label="Godišta" className="no-scrollbar flex overflow-x-auto border-b border-line bg-paper px-2">
+    <nav aria-label="Godišta" className="no-scrollbar mx-auto flex h-12 max-w-xl overflow-x-auto px-2">
       {cats.map((c) => {
         const on = c.id === categoryId;
         return (
@@ -66,10 +63,10 @@ function CategoryPicker() {
             type="button"
             onClick={() => setCategoryId(c.id)}
             aria-pressed={on}
-            className={`flex min-w-[72px] flex-1 flex-col items-center gap-2 pt-3 text-[17px] font-bold ${on ? 'text-brand-soft' : 'text-muted'}`}
+            className={`relative grid min-w-16 flex-1 place-items-center text-t3 font-semibold ${on ? 'text-white' : 'text-muted'}`}
           >
             <span className="whitespace-nowrap px-2">{c.name}</span>
-            <span className={`h-[3px] w-14 rounded-full ${on ? 'bg-brand-soft' : 'bg-transparent'}`} />
+            {on && <span className="absolute inset-x-4 bottom-0 h-1 rounded-t-full bg-paper" />}
           </button>
         );
       })}
@@ -86,7 +83,7 @@ function BottomNav({ base }: { base: string }) {
     { to: `${base}/moje`, icon: 'star', label: 'Moje' },
   ];
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 bg-paper pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed inset-x-0 bottom-0 z-30 donji-izbornik pb-[env(safe-area-inset-bottom)]">
       <SponsorBar />
       <div className="mx-auto grid max-w-xl grid-cols-5 border-t border-line">
         {items.map((it) => (
@@ -95,12 +92,12 @@ function BottomNav({ base }: { base: string }) {
             to={it.to}
             end={it.end}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 pb-2.5 pt-2 text-[12px] font-semibold transition ${isActive ? 'text-brand-soft' : 'text-muted'}`
+              `flex flex-col items-center gap-1 pb-2 pt-2 text-t1 font-semibold transition ${isActive ? 'text-brand-soft' : 'text-muted'}`
             }
           >
             {({ isActive }) => (
               <>
-                <Icon name={isActive && it.icon === 'star' ? 'star-fill' : it.icon} className="size-[22px]" />
+                <Icon name={isActive && it.icon === 'star' ? 'star-fill' : it.icon} className="size-6" />
                 {it.label}
               </>
             )}

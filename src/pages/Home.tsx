@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { GlavnaUtakmica } from '../components/GlavnaUtakmica';
+import { grbMomcadi, Scena } from '../components/Scena';
 import { MatchCard } from '../components/MatchCard';
 import { Empty, Icon, SectionTitle, StarButton, TeamBadge } from '../components/ui';
 import { useTournament } from '../data/TournamentContext';
 import { finalRanking } from '../lib/advancement';
-import { tournamentStatus } from '../lib/hub';
 import { dateSpan } from '../lib/time';
 import { byTime, involves, matchPhase, matchTime, teamName } from '../lib/view';
 
@@ -23,28 +24,41 @@ export function Home() {
   const soon = Date.now() - 30 * 60000;
   const upcoming = (scheduled.some((m) => new Date(m.starts_at!).getTime() >= soon)
     ? scheduled.filter((m) => new Date(m.starts_at!).getTime() >= soon)
-    : scheduled).slice(0, 3);
+    : scheduled).slice(0, 4);
   const favTeams = snap.teams.filter((tm) => favorites.has(tm.id) && tm.category_id === categoryId);
   const podium = finalRanking(all).filter((p) => p.place <= 3);
-  const status = tournamentStatus(t);
+  const prvak = podium.find((p) => p.place === 1);
+  // Jedna utakmica koju treba vidjeti prvu: uživo (najprije moja momčad), inače sljedeća.
+  const glavna = [...live].sort((a, b) => Number(involves(b, favorites)) - Number(involves(a, favorites)))[0] ?? upcoming[0] ?? null;
+  const ostaleUzivo = live.filter((m) => m !== glavna);
+  const ostaleSljedece = upcoming.filter((m) => m !== glavna).slice(0, 3);
 
   return (
     <div>
-      <div className="mt-1 flex items-end gap-3">
-        <div className="min-w-0 flex-1">
-          <h1 className="heading text-[28px] leading-8">{status === 'live' ? 'Turnir uživo' : status === 'upcoming' ? 'Raspored' : 'Rezultati'}</h1>
-          <p className="mt-0.5 truncate text-[14px] font-medium text-muted">
-            {categoryTitle(snap.categories.find((c) => c.id === categoryId))} · {dateSpan(t.start_date, t.end_date)}
-            {t.place ? ` · ${t.place}` : ''}
-          </p>
-        </div>
-      </div>
+      <Scena cover={t.cover_path} svjetlo={glavna?.status === 'live' ? 'uzivo' : glavna ? 'najava' : 'kraj'}
+        grbovi={glavna ? [grbMomcadi(snap, glavna.home_team_id), grbMomcadi(snap, glavna.away_team_id)] : undefined}>
+        <h1 className="heading text-t4">{glavna?.status === 'live' ? 'Upravo se igra' : glavna ? (new Date(glavna.starts_at!).getTime() >= soon ? 'Sljedeća utakmica' : 'Rezultat još nije upisan') : prvak ? 'Pobjednik turnira' : 'Rezultati'}</h1>
+        <p className="mt-1 text-t2 text-muted">
+          {categoryTitle(snap.categories.find((c) => c.id === categoryId))} · {dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}
+        </p>
+        {glavna ? (
+          <Link to={`${base}/utakmica/${glavna.id}`} className="staklo mt-6 block p-4">
+            <GlavnaUtakmica match={glavna} />
+          </Link>
+        ) : prvak ? (
+          <Link to={`${base}/momcad/${prvak.teamId}`} className="staklo mt-6 flex items-center gap-4 p-4">
+            <TeamBadge name={teamName(snap, prvak.teamId) ?? '?'} teamId={prvak.teamId} size="size-16" className="bg-paper p-2 text-t4" />
+            <span className="heading min-w-0 flex-1 text-t5">{teamName(snap, prvak.teamId)}</span>
+            <Icon name="trophy" className="size-8 shrink-0 text-gold" />
+          </Link>
+        ) : null}
+      </Scena>
 
-      <div className="mt-3 flex gap-2">
+      <div className="mt-4 flex gap-2">
         {venues.length > 1 && (
-          <label className="relative flex min-w-0 flex-1 items-center rounded-[10px] border border-line bg-paper">
+          <label className="relative flex min-w-0 flex-1 items-center rounded-lg border border-line bg-paper">
             <select value={venue} onChange={(e) => setVenue(e.target.value)} aria-label="Lokacija"
-              className="h-11 w-full min-w-0 appearance-none bg-transparent pl-3 pr-8 text-[14px] font-semibold">
+              className="h-12 w-full min-w-0 appearance-none bg-transparent pl-4 pr-8 text-t2 font-semibold">
               <option value="">Sve lokacije</option>
               {venues.map((v) => <option key={v} value={v}>{v}</option>)}
             </select>
@@ -52,33 +66,25 @@ export function Home() {
           </label>
         )}
         <button type="button" onClick={() => setMine((x) => !x)} aria-pressed={mine}
-          className={`flex h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] border text-[14px] font-semibold ${mine ? 'border-brand bg-brand text-white' : 'border-line bg-paper'}`}>
+          className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border text-t2 font-semibold ${mine ? 'border-brand bg-brand text-white' : 'border-line bg-paper'}`}>
           <Icon name={mine ? 'star-fill' : 'star'} className={`size-4 ${mine ? '' : 'text-gold'}`} /> Moje
         </button>
       </div>
       {mine && !favTeams.length && (
-        <p className="mt-2 text-[13px] text-muted">Dodirni zvjezdicu uz momčad i ovdje ćeš vidjeti samo njezine utakmice.</p>
+        <p className="mt-2 text-t2 text-muted">Dodirni zvjezdicu uz momčad i ovdje ćeš vidjeti samo njezine utakmice.</p>
       )}
 
-      {(live.length > 0 || status === 'live') && (
+      {ostaleUzivo.length > 0 && (
         <>
-          <SectionTitle action={<Link to={`${base}/raspored`} className="text-[14px] font-semibold text-brand-soft">Sve →</Link>}>
-            Uživo ({live.length})
-          </SectionTitle>
-          {live.length ? (
-            <div className="space-y-2">{live.map((m) => <MatchCard key={m.id} match={m} />)}</div>
-          ) : (
-            <Empty>{upcoming[0] ? `Sljedeća utakmica u ${matchTime(snap, upcoming[0])?.split(' – ')[0] ?? ''}.` : 'Trenutno se ne igra nijedna utakmica.'}</Empty>
-          )}
+          <SectionTitle action={<Link to={`${base}/raspored`} className="text-t2 font-semibold text-brand-soft">Sve →</Link>}>Uživo i na drugim terenima</SectionTitle>
+          <div className="space-y-2">{ostaleUzivo.map((m) => <MatchCard key={m.id} match={m} />)}</div>
         </>
       )}
 
-      {upcoming.length > 0 && (
+      {ostaleSljedece.length > 0 && (
         <>
-          <SectionTitle action={<Link to={`${base}/raspored`} className="text-[14px] font-semibold text-brand-soft">Raspored →</Link>}>
-            Sljedeće
-          </SectionTitle>
-          <div className="space-y-2">{upcoming.map((m) => <MatchCard key={m.id} match={m} />)}</div>
+          <SectionTitle action={<Link to={`${base}/raspored`} className="text-t2 font-semibold text-brand-soft">Raspored →</Link>}>Sljedeće</SectionTitle>
+          <div className="space-y-2">{ostaleSljedece.map((m) => <MatchCard key={m.id} match={m} />)}</div>
         </>
       )}
 
@@ -87,8 +93,8 @@ export function Home() {
           <SectionTitle>Pobjednici</SectionTitle>
           <div className="card divide-y divide-line">
             {podium.map((p) => (
-              <div key={p.place} className="flex items-center gap-3 px-4 py-3">
-                <span className={`display w-8 text-[26px] ${p.place === 1 ? 'text-gold' : 'text-muted'}`}>{p.place}.</span>
+              <div key={p.place} className="flex items-center gap-2 px-4 py-4">
+                <span className={`display w-8 text-t5 ${p.place === 1 ? 'text-gold' : 'text-muted'}`}>{p.place}.</span>
                 <span className="font-semibold">{teamName(snap, p.teamId)}</span>
                 {p.place === 1 && <Icon name="trophy" className="ml-auto size-6 text-gold" />}
               </div>
@@ -101,7 +107,7 @@ export function Home() {
         <div className="mt-4"><Empty>{mine ? 'Tvoje momčadi nemaju utakmica u odabiru.' : 'Nema utakmica za prikaz.'}</Empty></div>
       )}
 
-      <SectionTitle action={<Link to={`${base}/moje`} className="text-[12px] font-bold text-white/60">Utakmice →</Link>}>
+      <SectionTitle action={<Link to={`${base}/moje`} className="text-t1 font-bold text-muted">Utakmice →</Link>}>
         Moje momčadi
       </SectionTitle>
       {favTeams.length ? (
@@ -109,11 +115,11 @@ export function Home() {
           {favTeams.map((tm) => {
             const next = matches.find((m) => m.status !== 'finished' && m.status !== 'cancelled' && involves(m, new Set([tm.id])));
             return (
-              <Link key={tm.id} to={`${base}/momcad/${tm.id}`} className="flex items-center gap-3 px-3.5 py-3">
+              <Link key={tm.id} to={`${base}/momcad/${tm.id}`} className="flex items-center gap-2 px-4 py-4">
                 <TeamBadge name={tm.name} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-bold">{tm.name}</div>
-                  <div className="truncate text-[12px] text-white/60">
+                  <div className="truncate text-t1 text-muted">
                     {next ? `Sljedeća: ${matchTime(snap, next) ?? matchPhase(snap, next)}` : 'Nema više zakazanih utakmica'}
                   </div>
                 </div>
@@ -143,7 +149,7 @@ export function FooterLinks() {
   const { snap, session } = useTournament();
   const base = `/t/${snap.tournament.slug}`;
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] font-semibold text-white/45">
+    <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-t1 font-semibold text-muted">
       <Link to={`${base}/upute`}>Kako koristiti</Link>
       <Link to={`${base}/info`}>O turniru</Link>
       <Link to={`${base}/poredak`}>Konačni poredak</Link>

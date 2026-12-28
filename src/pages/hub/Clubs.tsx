@@ -24,8 +24,8 @@ function FollowButton({ club, big = false }: { club: Club; big?: boolean }) {
       aria-pressed={on}
       aria-label={on ? `Prestani pratiti ${club.name}` : `Prati ${club.name}`}
       className={big
-        ? `inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-extrabold ${on ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-brand text-white'}`
-        : `grid size-10 shrink-0 place-items-center rounded-full ${on ? 'text-gold' : 'text-white/35'}`}
+        ? `inline-flex min-h-12 items-center gap-2 rounded-xl px-4 text-t2 font-bold ${on ? 'bg-white/10 text-white ring-1 ring-white/20' : 'bg-brand text-white'}`
+        : `grid size-10 shrink-0 place-items-center rounded-full ${on ? 'text-gold' : 'text-muted'}`}
     >
       <Icon name={on ? 'star-fill' : 'star'} className="size-5" />
       {big && (on ? 'Pratiš klub' : 'Prati klub')}
@@ -56,13 +56,13 @@ export function Clubs() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Traži klub ili mjesto"
-        className="mt-3 h-12 w-full rounded-xl bg-white/8 px-4 text-[15px] ring-1 ring-white/15 placeholder:text-white/40"
+        className="mt-4 h-12 w-full rounded-xl bg-white/8 px-4 text-t3 ring-1 ring-white/15 placeholder:text-white/40"
       />
       {mine.length > 0 && (
         <>
           <SectionTitle>Pratiš</SectionTitle>
           <ClubList clubs={mine} />
-          <div className="mt-3"><NotificationsCard /></div>
+          <div className="mt-4"><NotificationsCard /></div>
         </>
       )}
       <SectionTitle>{mine.length ? 'Ostali klubovi' : 'Svi klubovi'}</SectionTitle>
@@ -75,11 +75,11 @@ function ClubList({ clubs }: { clubs: Club[] }) {
   return (
     <div className="card divide-y divide-line">
       {clubs.map((c) => (
-        <Link key={c.id} to={`/klub/${c.id}`} className="flex items-center gap-3 py-1.5 pl-3.5 pr-2">
+        <Link key={c.id} to={`/klub/${c.id}`} className="flex items-center gap-2 py-2 pl-4 pr-2">
           <ClubBadge club={c} size="size-8" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15px] font-semibold">{c.name}</span>
-            {c.city && <span className="block truncate text-[12px] text-white/50">{c.city}</span>}
+            <span className="block truncate text-t3 font-semibold">{c.name}</span>
+            {c.city && <span className="block truncate text-t1 text-muted">{c.city}</span>}
           </span>
           <FollowButton club={c} />
         </Link>
@@ -122,17 +122,17 @@ export function ClubPage() {
 
   return (
     <div>
-      <section className="card mt-2 flex flex-col items-center px-5 pb-5 pt-6 text-center">
+      <section className="card mt-2 flex flex-col items-center px-6 pb-6 pt-6 text-center">
         <ClubBadge club={club} size="size-20" />
-        <h1 className="heading mt-3 text-[24px] leading-tight">{club.name}</h1>
-        {club.city && <p className="mt-1 text-[13px] text-white/60">{club.city}</p>}
+        <h1 className="heading mt-4 text-t5 leading-tight">{club.name}</h1>
+        {club.city && <p className="mt-1 text-t2 text-muted">{club.city}</p>}
         <div className="mt-4"><FollowButton club={club} big /></div>
         {rec.played > 0 && (
-          <div className="mt-5 grid w-full grid-cols-4 gap-2 text-center">
+          <div className="mt-6 grid w-full grid-cols-4 gap-2 text-center">
             {[['Utakmica', rec.played], ['Pobjeda', rec.won], ['Neriješeno', rec.drawn], ['Golova', `${rec.goalsFor}:${rec.goalsAgainst}`]].map(([l, v]) => (
               <div key={l} className="rounded-xl bg-white/6 py-2">
-                <div className="heading text-lg">{v}</div>
-                <div className="text-[10px] font-bold text-white/55 uppercase">{l}</div>
+                <div className="heading text-t4">{v}</div>
+                <div className="text-t1 font-bold text-muted uppercase">{l}</div>
               </div>
             ))}
           </div>
@@ -144,10 +144,10 @@ export function ClubPage() {
           <SectionTitle>Plasmani</SectionTitle>
           <div className="card divide-y divide-line">
             {trophies.sort((a, b) => a.place - b.place).map((t, i) => (
-              <div key={i} className="flex items-center gap-3 px-4 py-2.5 text-[14px]">
-                <Icon name="trophy" className={`size-5 ${t.place === 1 ? 'text-gold' : 'text-white/60'}`} />
+              <div key={i} className="flex items-center gap-2 px-4 py-2 text-t2">
+                <Icon name="trophy" className={`size-5 ${t.place === 1 ? 'text-gold' : 'text-muted'}`} />
                 <b>{t.place}. mjesto</b>
-                <span className="truncate text-white/65">{t.label}</span>
+                <span className="truncate text-muted">{t.label}</span>
               </div>
             ))}
           </div>
@@ -158,21 +158,21 @@ export function ClubPage() {
         const teams = own.filter((t) => t.tournament_id === tour.id);
         return (
           <div key={tour.id}>
-            <SectionTitle action={<Link to={`/t/${tour.slug}`} className="text-[12px] font-bold text-white/60">Turnir →</Link>}>{tour.name}</SectionTitle>
-            <p className="-mt-1 mb-2 text-[12px] text-white/50">{dateSpan(tour.start_date, tour.end_date)}</p>
-            <div className="space-y-3">
+            <SectionTitle action={<Link to={`/t/${tour.slug}`} className="text-t1 font-bold text-muted">Turnir →</Link>}>{tour.name}</SectionTitle>
+            <p className="-mt-1 mb-2 text-t1 text-muted">{dateSpan(tour.start_date, tour.end_date)}</p>
+            <div className="space-y-4">
               {teams.map((t) => {
                 const cat = h.categories.find((c) => c.id === t.category_id);
                 const ms = h.matches.filter((m) => m.home_team_id === t.id || m.away_team_id === t.id)
                   .sort((a, b) => (a.starts_at ?? '').localeCompare(b.starts_at ?? ''));
                 return (
                   <div key={t.id} className="card overflow-hidden">
-                    <Link to={`/t/${tour.slug}/momcad/${t.id}`} className="flex items-center justify-between border-b border-line px-4 py-2.5">
-                      <span className="font-extrabold">{t.name}</span>
-                      <span className="text-[12px] font-bold text-brand-soft">{cat?.name}</span>
+                    <Link to={`/t/${tour.slug}/momcad/${t.id}`} className="flex items-center justify-between border-b border-line px-4 py-2">
+                      <span className="font-bold">{t.name}</span>
+                      <span className="text-t1 font-bold text-brand-soft">{cat?.name}</span>
                     </Link>
                     {ms.length ? ms.map((m) => <MatchLine key={m.id} m={m} teamId={t.id} slug={tour.slug} opponent={name(m.home_team_id === t.id ? m.away_team_id : m.home_team_id)} />)
-                      : <p className="px-4 py-3 text-[13px] text-white/50">Raspored još nije objavljen.</p>}
+                      : <p className="px-4 py-4 text-t2 text-muted">Raspored još nije objavljen.</p>}
                   </div>
                 );
               })}
@@ -191,12 +191,12 @@ function MatchLine({ m, teamId, slug, opponent }: { m: Match; teamId: string; sl
   const score = m.home_score != null && m.away_score != null ? (home ? `${m.home_score}:${m.away_score}` : `${m.away_score}:${m.home_score}`) : null;
   const when = m.starts_at ? `${dayShort(localDate(m.starts_at, 'Europe/Zagreb'))} ${localTime(m.starts_at, 'Europe/Zagreb')}` : '';
   return (
-    <Link to={`/t/${slug}/utakmica/${m.id}`} className="flex items-center gap-3 border-b border-line px-4 py-2 text-[14px] last:border-0">
-      <span className="w-20 shrink-0 text-[12px] text-white/55">{when}</span>
+    <Link to={`/t/${slug}/utakmica/${m.id}`} className="flex items-center gap-2 border-b border-line px-4 py-2 text-t2 last:border-0">
+      <span className="w-20 shrink-0 text-t1 text-muted">{when}</span>
       <span className="min-w-0 flex-1 truncate">{home ? '' : '@ '}{opponent}</span>
-      {m.status === 'live' && <span className="text-[11px] font-black text-live">UŽIVO</span>}
-      {score && <span className="font-black tabular-nums">{score}</span>}
-      {res && <span className={`grid size-6 place-items-center rounded-md text-[11px] font-black ${RESULT_STYLE[res]}`}>{RESULT_LABEL[res]}</span>}
+      {m.status === 'live' && <span className="text-t1 font-bold text-live">UŽIVO</span>}
+      {score && <span className="font-bold tabular-nums">{score}</span>}
+      {res && <span className={`grid size-6 place-items-center rounded-md text-t1 font-bold ${RESULT_STYLE[res]}`}>{RESULT_LABEL[res]}</span>}
     </Link>
   );
 }

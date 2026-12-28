@@ -2,7 +2,7 @@
 
 Službena aplikacija dječjih nogometnih turnira Cataleya Cup. Razgovaramo samo na hrvatskom; Marko nije programer.
 
-- **Što gradimo:** `docs/PRD.md`. **Stanje:** `STANJE.md`. Organizator: `UPUTE.md`. Trgovine: `STORE.md`. Pitanja o pravilima: `OTVORENA-PITANJA.md`.
+- **Što gradimo:** `docs/PRD.md`. **Dizajn:** `docs/DESIGN.md`. **Stanje:** `STANJE.md`. Organizator: `UPUTE.md`. Trgovine: `STORE.md`. Pitanja o pravilima: `OTVORENA-PITANJA.md`.
 - **Pokretanje:** `npm install`, `npm run dev` (demo, bez baze). **Provjere:** `npx tsc -b --noEmit`, `npx vitest run`, `npm run build`.
 - **Objava:** spoji u `main` → `git push origin main` (i `main:cataleya-hub`) → restart Coolify servisa Cataleye
   (`POST https://server.klubapp.hr/api/v1/services/evpg708ww3hi7bfvqlwxgfne/restart`, token iz okoline) → provjeri

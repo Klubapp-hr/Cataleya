@@ -16,7 +16,7 @@ export function Bracket() {
   const [bracket, setBracket] = useState<string | null>(null);
   const [stage, setStage] = useState<MatchStage | null>(null);
   if (!ko.length) {
-    return <div className="mt-3"><Empty>Utakmice nastavka još nisu upisane. Organizator ih dodaje kad bude poznat raspored.</Empty></div>;
+    return <div className="mt-4"><Empty>Utakmice nastavka još nisu upisane. Organizator ih dodaje kad bude poznat raspored.</Empty></div>;
   }
   const b = bracket !== null && brackets.includes(bracket) ? bracket : brackets[0];
   const mine = ko.filter((m) => (m.bracket ?? '') === b);
@@ -42,37 +42,37 @@ export function Bracket() {
 
   return (
     <div>
-      <h1 className="heading mt-1 text-[28px] leading-8">Ždrijeb uživo</h1>
+      <h1 className="heading mt-1 text-t5 leading-8">Ždrijeb uživo</h1>
       {brackets.length > 1 && (
-        <div className="mt-3 flex gap-1 rounded-xl bg-neutral p-1" role="tablist" aria-label="Turnir">
+        <div className="mt-4 flex gap-1 rounded-xl bg-neutral p-1" role="tablist" aria-label="Turnir">
           {brackets.map((x) => (
             <button key={x || 'none'} type="button" role="tab" aria-selected={x === b} onClick={() => { setBracket(x); setStage(null); }}
-              className={`h-10 flex-1 rounded-[9px] text-[15px] font-semibold ${x === b ? 'bg-header-deep text-[#fff]' : 'text-muted'}`}>
+              className={`h-10 flex-1 rounded-lg text-t3 font-semibold ${x === b ? 'bg-header-deep text-[#fff]' : 'text-muted'}`}>
               {x ? `${x} turnir` : 'Ždrijeb'}
             </button>
           ))}
         </div>
       )}
       {rounds.length > 0 && (
-        <div className="no-scrollbar -mx-4 mt-3 flex gap-5 overflow-x-auto px-4" role="tablist" aria-label="Faza">
+        <div className="no-scrollbar -mx-4 mt-4 flex gap-4 overflow-x-auto px-4" role="tablist" aria-label="Faza">
           {rounds.map((r) => (
             <button key={r} type="button" role="tab" aria-selected={r === st} onClick={() => setStage(r)}
-              className={`flex shrink-0 flex-col gap-1.5 text-[15px] ${r === st ? 'font-semibold text-brand-soft' : 'font-medium text-muted'}`}>
+              className={`flex shrink-0 flex-col gap-2 text-t3 ${r === st ? 'font-semibold text-brand-soft' : 'font-medium text-muted'}`}>
               {STAGE_LABEL[r]}
-              <span className={`h-[3px] rounded-full ${r === st ? 'bg-brand-soft' : 'bg-transparent'}`} />
+              <span className={`h-1 rounded-full ${r === st ? 'bg-brand-soft' : 'bg-transparent'}`} />
             </button>
           ))}
         </div>
       )}
-      {open && <p className="mt-3 text-[14px] text-muted">Parovi se mijenjaju dok skupine igraju.</p>}
+      {open && <p className="mt-4 text-t2 text-muted">Parovi se mijenjaju dok skupine igraju.</p>}
 
-      <div className="mt-3 space-y-3">
+      <div className="mt-4 space-y-6">
         {groups.map((g, i) => (
           <div key={i} className="space-y-2">
             {g.items.map((m) => <PairCard key={m.id} match={m} />)}
             {g.next && (
               <Link to={`/t/${snap.tournament.slug}/utakmica/${g.next.id}`}
-                className="flex items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-brand-soft px-3 py-3 text-center text-[15px] font-semibold text-brand-soft">
+                className="flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-brand-soft px-4 py-4 text-center text-t3 font-semibold text-brand-soft">
                 {g.items.length > 1 ? `Pobjednici ${g.items.map((x) => x.code).join(' i ')}` : `Pobjednik ${g.items[0].code}`} → {g.next.code ?? STAGE_LABEL[g.next.stage]}
                 {matchTime(snap, g.next) ? <span className="font-medium">· {matchTime(snap, g.next)?.split(' – ')[0]}</span> : null}
               </Link>
@@ -105,12 +105,12 @@ function PairCard({ match: m }: { match: Match }) {
   const field = fieldName(snap, m.field_id);
   const played = m.status === 'live' || m.status === 'finished';
   return (
-    <Link to={`/t/${snap.tournament.slug}/utakmica/${m.id}`} className="card block overflow-hidden pb-1.5">
-      <div className="flex items-center gap-2 px-3 pb-1.5 pt-2.5">
-        <span className="flex-1 text-[16px] font-semibold">{m.code ?? STAGE_LABEL[m.stage]}</span>
-        {m.status === 'live' ? <LiveBadge /> : <span className="text-[14px] font-medium text-muted">{[time, field].filter(Boolean).join(' · ')}</span>}
+    <Link to={`/t/${snap.tournament.slug}/utakmica/${m.id}`} className="card block overflow-hidden pb-2">
+      <div className="flex items-center gap-2 px-4 pb-2 pt-2">
+        <span className="flex-1 text-t3 font-semibold">{m.code ?? STAGE_LABEL[m.stage]}</span>
+        {m.status === 'live' ? <LiveBadge /> : <span className="text-t2 font-medium text-muted">{[time, field].filter(Boolean).join(' · ')}</span>}
       </div>
-      <div className="space-y-1 px-1.5">
+      <div className="space-y-1 px-2">
         {(['home', 'away'] as const).map((side) => {
           const id = side === 'home' ? m.home_team_id : m.away_team_id;
           const label = sideLabel(snap, m, side);
@@ -122,14 +122,14 @@ function PairCard({ match: m }: { match: Match }) {
           const sub = label.known ? null : label.provisional ? label.name : null;
           return (
             <div key={side}
-              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 ${state === 'prov' ? 'border border-dashed border-prov-line bg-prov-bg' : ''} ${lost ? 'opacity-55' : ''}`}>
-              {state === 'none' ? <span className="size-7 shrink-0 rounded-full border border-dashed border-line" /> : <TeamBadge name={name} size="size-7" />}
+              className={`flex items-center gap-2 rounded-lg px-2 py-2 ${state === 'prov' ? 'border border-dashed border-prov-line bg-prov-bg' : ''} ${lost ? 'opacity-55' : ''}`}>
+              {state === 'none' ? <span className="size-8 shrink-0 rounded-full border border-dashed border-line" /> : <TeamBadge name={name} size="size-8" />}
               <span className="min-w-0 flex-1">
-                <span className={`block truncate text-[16px] leading-[21px] ${state === 'none' ? 'font-medium text-muted' : 'font-semibold'} ${won ? 'text-brand-soft' : ''}`}>{name}</span>
-                {sub && <span className="block truncate text-[13px] text-muted">{sub}</span>}
+                <span className={`block truncate text-t3 ${state === 'none' ? 'font-medium text-muted' : 'font-semibold'} ${won ? 'text-brand-soft' : ''}`}>{name}</span>
+                {sub && <span className="block truncate text-t2 text-muted">{sub}</span>}
               </span>
               {played && score != null ? (
-                <span className={`display text-[28px] leading-8 ${won ? 'text-brand-soft' : ''}`}>{score}</span>
+                <span className={`display text-t5 leading-8 ${won ? 'text-brand-soft' : ''}`}>{score}</span>
               ) : state === 'ok' ? <StatusPill kind="ok" /> : state === 'prov' ? <StatusPill kind="prov" /> : null}
             </div>
           );
@@ -152,8 +152,8 @@ export function FinalStandings() {
           <Podium places={places.filter((p) => p.place <= 3).map((p) => ({ place: p.place, name: teamName(snap, p.teamId) ?? '' }))} />
           <div className="card mt-4 divide-y divide-line">
             {places.map((p) => (
-              <div key={`${p.place}-${p.teamId}`} className="flex items-center gap-3 px-4 py-3">
-                <span className={`heading w-9 text-lg ${p.place <= 3 ? 'text-brand-soft' : 'text-white/60'}`}>{p.place}.</span>
+              <div key={`${p.place}-${p.teamId}`} className="flex items-center gap-2 px-4 py-4">
+                <span className={`heading w-9 text-t4 ${p.place <= 3 ? 'text-brand-soft' : 'text-muted'}`}>{p.place}.</span>
                 <TeamBadge name={teamName(snap, p.teamId) ?? '?'} />
                 <span className="font-bold">{teamName(snap, p.teamId)}</span>
               </div>
@@ -176,8 +176,8 @@ function Podium({ places }: { places: { place: number; name: string }[] }) {
         return (
           <div key={pl} className="flex flex-col items-center text-center">
             {pl === 1 && <Icon name="trophy" className="mb-1 size-8 text-gold" />}
-            <span className="mb-2 line-clamp-2 min-h-8 text-[12px] font-bold leading-tight">{p?.name ?? ''}</span>
-            <div className={`${heights[pl]} heading grid w-full place-items-center rounded-t-xl text-2xl ${pl === 1 ? 'bg-gold text-ink' : 'bg-white/12'}`}>
+            <span className="mb-2 line-clamp-2 min-h-8 text-t1 font-bold leading-tight">{p?.name ?? ''}</span>
+            <div className={`${heights[pl]} heading grid w-full place-items-center rounded-t-xl text-t5 ${pl === 1 ? 'bg-gold text-ink' : 'bg-white/12'}`}>
               {pl}.
             </div>
           </div>

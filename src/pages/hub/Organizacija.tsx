@@ -58,8 +58,8 @@ export function GlobalLogin() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-xs pt-8 text-center">
       <img src="/logo.svg" alt="" className="mx-auto size-16" />
-      <h1 className="heading mt-4 text-xl">Prijava</h1>
-      <p className="mt-2 text-[13px] text-white/60">Za organizatore i zapisničare. Gledatelji i roditelji ne trebaju prijavu.</p>
+      <h1 className="heading mt-4 text-t4">Prijava</h1>
+      <p className="mt-2 text-t2 text-muted">Za organizatore i zapisničare. Gledatelji i roditelji ne trebaju prijavu.</p>
       <input
         value={pin}
         onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 8))}
@@ -68,14 +68,14 @@ export function GlobalLogin() {
         autoFocus
         placeholder="PIN"
         aria-label="PIN"
-        className="mt-6 h-16 w-full rounded-2xl bg-white/8 text-center text-3xl font-black tracking-[0.5em] ring-1 ring-white/15 placeholder:tracking-normal placeholder:text-white/30"
+        className="mt-6 h-16 w-full rounded-2xl bg-white/8 text-center text-t5 font-bold tracking-[0.5em] ring-1 ring-white/15 placeholder:tracking-normal placeholder:text-white/30"
       />
-      {error && <p className="mt-3 text-sm font-bold text-[#ff8197]">{error}</p>}
+      {error && <p className="mt-4 text-t2 font-bold text-[#ff8197]">{error}</p>}
       <Button type="submit" disabled={pin.length < 4 || busy} className="mt-4 w-full">{busy ? 'Provjeravam…' : 'Uđi'}</Button>
-      <p className="mt-5 text-[12px] leading-relaxed text-white/45">
+      <p className="mt-6 text-t1 leading-relaxed text-muted">
         Zapisničar: PIN svog terena. Organizator turnira: glavni PIN turnira. Organizacija Cataleya Cupa: PIN organizacije.
       </p>
-      {source.mode === 'demo' && <p className="mt-3 text-[12px] text-white/45">Demo: organizacija {DEMO_ORG_PIN}, turnir 9000, tereni 1001…</p>}
+      {source.mode === 'demo' && <p className="mt-4 text-t1 text-muted">Demo: organizacija {DEMO_ORG_PIN}, turnir 9000, tereni 1001…</p>}
     </form>
   );
 }
@@ -104,7 +104,7 @@ function useOrgSave(org: Session | null) {
 
 function StatusLine({ status }: { status: { text: string; ok: boolean } | null }) {
   if (!status) return null;
-  return <p className={`mt-2 text-[13px] font-bold ${status.ok ? 'text-[#7ee2a8]' : 'text-[#ff8197]'}`}>{status.text}</p>;
+  return <p className={`mt-2 text-t2 font-bold ${status.ok ? 'text-[#7ee2a8]' : 'text-[#ff8197]'}`}>{status.text}</p>;
 }
 
 /** Organizacija Cataleya Cupa: svi turniri, novi turnir, klubovi, PIN-ovi organizacije. */
@@ -117,11 +117,11 @@ export function Organizacija() {
     <div>
       <div className="flex items-center gap-2">
         <PageTitle>Organizacija</PageTitle>
-        <button type="button" onClick={() => setOrgSession(null)} className="ml-auto inline-flex h-9 items-center gap-1 pl-2 text-[12px] font-bold text-white/55">
+        <button type="button" onClick={() => setOrgSession(null)} className="ml-auto inline-flex h-10 items-center gap-1 pl-2 text-t1 font-bold text-muted">
           <Icon name="logout" className="size-4" /> Odjava
         </button>
       </div>
-      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1">
         <Chip active={tab === 'turniri'} onClick={() => setTab('turniri')}>Turniri</Chip>
         <Chip active={tab === 'klubovi'} onClick={() => setTab('klubovi')}>Klubovi</Chip>
         <Chip active={tab === 'vijesti'} onClick={() => setTab('vijesti')}>Vijesti</Chip>
@@ -159,25 +159,25 @@ function TournamentsTab({ org }: { org: Session }) {
     <div>
       <Button className="mt-4 w-full" onClick={() => setCreating(true)}><Icon name="plus" className="size-5" /> Novi turnir</Button>
       <SectionTitle>Svi turniri</SectionTitle>
-      <div className="space-y-3">
+      <div className="space-y-4">
         {(list ?? []).map((t) => (
           <div key={t.id} className="card p-4">
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <div className="font-extrabold">{t.name}</div>
-                <div className="mt-0.5 text-[12px] text-white/60">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</div>
+                <div className="font-bold">{t.name}</div>
+                <div className="mt-1 text-t1 text-muted">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</div>
               </div>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${t.is_published ? 'bg-brand/20 text-brand-soft' : 'bg-white/10 text-white/60'}`}>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-t1 font-bold ${t.is_published ? 'bg-brand/20 text-brand-soft' : 'bg-white/10 text-muted'}`}>
                 {t.is_published ? STATUS_LABEL[tournamentStatus(t)] : 'Skica'}
               </span>
             </div>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-4 flex gap-2">
               <Button className="flex-1" onClick={() => nav(`/t/${t.slug}/admin`)}><Icon name="edit" className="size-4" /> Uredi</Button>
               <Button variant="ghost" onClick={() => nav(`/t/${t.slug}`)}>Pogledaj</Button>
             </div>
           </div>
         ))}
-        {list && !list.length && <p className="text-center text-white/60">Još nema turnira.</p>}
+        {list && !list.length && <p className="text-center text-muted">Još nema turnira.</p>}
       </div>
       {creating && list && <NewTournament org={org} list={list} onClose={() => setCreating(false)} />}
     </div>
@@ -213,16 +213,16 @@ function NewTournament({ org, list, onClose }: { org: Session; list: Tournament[
 
   return (
     <Sheet title="Novi turnir" onClose={onClose}>
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Field label="Naziv"><Input value={name} placeholder="npr. Cataleya Cup Zima 2027" onChange={(e) => { setName(e.target.value); if (!slugTouched) setSlug(slugify(e.target.value)); }} /></Field>
         <Field label="Adresa turnira" hint={`cataleya.klubapp.hr/t/${slug || '…'}`}>
           <Input value={slug} onChange={(e) => { setSlugTouched(true); setSlug(slugify(e.target.value)); }} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           <Field label="Prvi dan"><Input type="date" value={start} onChange={(e) => { setStart(e.target.value); if (!end || end < e.target.value) setEnd(e.target.value); }} /></Field>
           <Field label="Zadnji dan"><Input type="date" value={end} min={start} onChange={(e) => setEnd(e.target.value)} /></Field>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           <Field label="Mjesto"><Input value={place} onChange={(e) => setPlace(e.target.value)} /></Field>
           <Field label="Lokacija"><Input value={venue} placeholder="npr. SC Višnjik" onChange={(e) => setVenue(e.target.value)} /></Field>
         </div>
@@ -233,7 +233,7 @@ function NewTournament({ org, list, onClose }: { org: Session; list: Tournament[
         {copyFrom && (
           <div className="space-y-2">
             {([['categories', 'Godišta (kategorije)'], ['fields', 'Tereni'], ['teams', 'Momčadi (prijavljeni klubovi)']] as [keyof CopyOptions, string][]).map(([k, l]) => (
-              <button key={k} type="button" onClick={() => toggle(k)} className="flex w-full items-center justify-between rounded-xl bg-white/6 px-3 py-2.5 text-left text-[14px] font-semibold">
+              <button key={k} type="button" onClick={() => toggle(k)} className="flex w-full items-center justify-between rounded-xl bg-white/6 px-4 py-2 text-left text-t2 font-semibold">
                 {l}
                 <span className={`relative h-6 w-10 rounded-full transition ${copy[k] ? 'bg-brand' : 'bg-white/20'}`}>
                   <span className={`absolute top-0.5 size-5 rounded-full bg-paper shadow transition-all ${copy[k] ? 'left-[18px]' : 'left-0.5'}`} />
@@ -242,7 +242,7 @@ function NewTournament({ org, list, onClose }: { org: Session; list: Tournament[
             ))}
           </div>
         )}
-        <p className="text-[12px] text-white/50">Novi turnir je skica: gledatelji ga ne vide dok ga ne objaviš (Uređivanje → Turnir).</p>
+        <p className="text-t1 text-muted">Novi turnir je skica: gledatelji ga ne vide dok ga ne objaviš (Uređivanje → Turnir).</p>
         <Button className="w-full" disabled={busy || name.trim().length < 3 || !start} onClick={() => void create()}>{busy ? 'Radim…' : 'Napravi turnir'}</Button>
         <StatusLine status={status} />
       </div>
@@ -265,14 +265,14 @@ function ClubsTab({ org }: { org: Session }) {
         <Input value={q} placeholder="Traži klub" onChange={(e) => setQ(e.target.value)} />
         <Button onClick={() => setEdit({ id: crypto.randomUUID(), name: '', short_name: null, city: null, logo_path: null })}><Icon name="plus" className="size-5" /></Button>
       </div>
-      <p className="mt-2 text-[12px] text-white/50">Momčad se klubu dodjeljuje u uređivanju turnira (Momčadi). Klub se vidi na svim turnirima.</p>
-      <div className="card mt-3 divide-y divide-line">
+      <p className="mt-2 text-t1 text-muted">Momčad se klubu dodjeljuje u uređivanju turnira (Momčadi). Klub se vidi na svim turnirima.</p>
+      <div className="card mt-4 divide-y divide-line">
         {shown.map((c) => (
-          <button key={c.id} type="button" onClick={() => setEdit(c)} className="flex w-full items-center gap-3 px-3.5 py-2 text-left">
+          <button key={c.id} type="button" onClick={() => setEdit(c)} className="flex w-full items-center gap-2 px-4 py-2 text-left">
             <ClubBadge club={c} size="size-8" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold">{c.name}</span>
-              {c.city && <span className="block text-[12px] text-white/50">{c.city}</span>}
+              {c.city && <span className="block text-t1 text-muted">{c.city}</span>}
             </span>
             <Icon name="edit" className="size-4 text-white/40" />
           </button>
@@ -301,16 +301,16 @@ function ClubEditor({ org, club, onClose }: { org: Session; club: Club; onClose(
 
   return (
     <Sheet title={isNew ? 'Novi klub' : c.name} onClose={onClose}>
-      <div className="space-y-3">
-        <div className="flex items-center gap-3">
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
           <ClubBadge club={c} size="size-16" />
-          <label className="cursor-pointer rounded-xl bg-white/8 px-3 py-2 text-[13px] font-bold ring-1 ring-white/12">
+          <label className="cursor-pointer rounded-xl bg-white/8 px-4 py-2 text-t2 font-bold ring-1 ring-white/12">
             {uploading ? 'Učitavam…' : 'Grb kluba'}
             <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="hidden" onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])} />
           </label>
         </div>
         <Field label="Naziv"><Input value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} /></Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           <Field label="Kratko ime"><Input value={c.short_name ?? ''} onChange={(e) => setC({ ...c, short_name: e.target.value || null })} /></Field>
           <Field label="Mjesto"><Input value={c.city ?? ''} onChange={(e) => setC({ ...c, city: e.target.value || null })} /></Field>
         </div>
@@ -331,16 +331,16 @@ function OrgPinTab({ org }: { org: Session }) {
   const [label, setLabel] = useState('');
   const [pin, setPin] = useState('');
   return (
-    <div className="mt-4 space-y-3">
-      <p className="text-[13px] leading-relaxed text-white/70">
+    <div className="mt-4 space-y-4">
+      <p className="text-t2 leading-relaxed text-white/70">
         PIN organizacije vrijedi za sve turnire: novi turnir, klubovi i uređivanje svakog turnira. Svaka osoba može imati svoj PIN. Promjena PIN-a odjavljuje one koji su ušli starim.
       </p>
       <Field label="Ime osobe"><Input value={label} placeholder="npr. Vedran" onChange={(e) => setLabel(e.target.value)} /></Field>
       <Field label="Novi PIN (4 do 8 znamenki)"><Input value={pin} inputMode="numeric" onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 8))} /></Field>
       <Button className="w-full" disabled={busy || pin.length < 4 || !label.trim()} onClick={async () => { if (await save([{ type: 'setOrgPin', label, pin }], 'PIN je spremljen. Zapiši ga.')) setPin(''); }}>Spremi PIN</Button>
       <StatusLine status={status} />
-      <p className="text-[12px] text-white/45">Isto ime = promjena PIN-a te osobe. Novo ime = novi PIN.</p>
-      <Link to="/" className="block pt-4 text-center text-[13px] font-bold text-brand-soft">Natrag na Cataleya Cup</Link>
+      <p className="text-t1 text-muted">Isto ime = promjena PIN-a te osobe. Novo ime = novi PIN.</p>
+      <Link to="/" className="block pt-4 text-center text-t2 font-bold text-brand-soft">Natrag na Cataleya Cup</Link>
     </div>
   );
 }

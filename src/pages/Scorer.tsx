@@ -24,16 +24,16 @@ export function ScorerList({ embedded = false }: { embedded?: boolean }) {
   return (
     <div>
       <div className={`flex items-center gap-2 ${embedded ? 'hidden' : ''}`}>
-        <h1 className="heading text-lg">Zapisnik · {fieldName(snap, fieldId)}</h1>
-        <Link to={`${base}/upute-zapisnicar`} className="ml-auto text-[12px] font-bold text-brand-soft">Upute</Link>
-        <button type="button" onClick={() => setSession(null)} className="inline-flex h-9 items-center gap-1 pl-2 text-[12px] font-bold text-white/55">
+        <h1 className="heading text-t4">Zapisnik · {fieldName(snap, fieldId)}</h1>
+        <Link to={`${base}/upute-zapisnicar`} className="ml-auto text-t1 font-bold text-brand-soft">Upute</Link>
+        <button type="button" onClick={() => setSession(null)} className="inline-flex h-10 items-center gap-1 pl-2 text-t1 font-bold text-muted">
           <Icon name="logout" className="size-4" /> Odjava
         </button>
       </div>
       {session.role !== 'field' && (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {snap.fields.map((f) => <Chip key={f.id} active={f.id === fieldId} onClick={() => setField(f.id)}>{f.name}</Chip>)}
-          {!embedded && <Link to={`${base}/admin`} className="ml-auto self-center text-[12px] font-bold text-brand-soft">Uređivanje →</Link>}
+          {!embedded && <Link to={`${base}/admin`} className="ml-auto self-center text-t1 font-bold text-brand-soft">Uređivanje →</Link>}
         </div>
       )}
 
@@ -58,15 +58,15 @@ function ScorerRow({ m, today }: { m: Match; today: string }) {
   const { snap } = useTournament();
   const day = m.starts_at ? localDate(m.starts_at, snap.tournament.timezone) : null;
   return (
-    <Link to={`/t/${snap.tournament.slug}/zapisnik/${m.id}`} className={`card flex items-center gap-3 px-3.5 py-3 ${m.status === 'live' ? 'bloom-border' : ''}`}>
-      <div className="w-14 shrink-0 text-[12px] font-bold leading-tight text-white/65">
+    <Link to={`/t/${snap.tournament.slug}/zapisnik/${m.id}`} className={`card flex items-center gap-2 px-4 py-4 ${m.status === 'live' ? 'bloom-border' : ''}`}>
+      <div className="w-14 shrink-0 text-t1 font-bold leading-tight text-muted">
         {m.status === 'live' ? <LiveBadge /> : <>{matchTime(snap, m)?.split(' – ')[0] ?? '—'}<br />{day && day !== today ? dayShort(day).split(' ')[0] : ''}</>}
       </div>
-      <div className="min-w-0 flex-1 text-[14px] font-bold leading-snug">
+      <div className="min-w-0 flex-1 text-t2 font-bold leading-snug">
         <div className="truncate">{sideLabel(snap, m, 'home').name}</div>
         <div className="truncate">{sideLabel(snap, m, 'away').name}</div>
       </div>
-      <div className="text-right text-lg font-black tabular-nums">
+      <div className="text-right text-t4 font-bold tabular-nums">
         {hasScore(m) ? <>{m.home_score}<br />{m.away_score}</> : <Icon name="edit" className="size-5 text-brand-soft" />}
       </div>
     </Link>
@@ -138,20 +138,20 @@ export function ScoreEntry() {
 
   return (
     <div>
-      <Link to={`${base}/zapisnik`} className="mb-2 inline-flex h-9 items-center gap-1 text-[13px] font-bold text-white/60">
+      <Link to={`${base}/zapisnik`} className="mb-2 inline-flex h-10 items-center gap-1 text-t2 font-bold text-muted">
         <Icon name="back" className="size-4" /> Sve utakmice
       </Link>
       <div className="text-center">
-        <div className="text-[12px] font-extrabold tracking-[0.18em] text-brand-soft uppercase">{matchPhase(snap, m)}</div>
-        <div className="mt-1 text-[13px] text-white/60">{[matchTime(snap, m), fieldName(snap, m.field_id)].filter(Boolean).join(' · ')}</div>
-        <div className="mt-2">{draft.status === 'live' ? <LiveBadge /> : <span className="text-[12px] font-bold text-white/55 uppercase">{{ scheduled: 'Nije počela', finished: 'Završena', cancelled: 'Otkazana', live: '' }[draft.status]}</span>}</div>
+        <div className="text-t1 font-bold tracking-[0.18em] text-brand-soft uppercase">{matchPhase(snap, m)}</div>
+        <div className="mt-1 text-t2 text-muted">{[matchTime(snap, m), fieldName(snap, m.field_id)].filter(Boolean).join(' · ')}</div>
+        <div className="mt-2">{draft.status === 'live' ? <LiveBadge /> : <span className="text-t1 font-bold text-muted uppercase">{{ scheduled: 'Nije počela', finished: 'Završena', cancelled: 'Otkazana', live: '' }[draft.status]}</span>}</div>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-2">
         {(['home', 'away'] as const).map((side) => (
-          <div key={side} className="card flex flex-col items-center px-2 pb-3 pt-4">
-            <div className="line-clamp-2 min-h-10 text-center text-[15px] font-extrabold leading-tight">{(side === 'home' ? home : away).name}</div>
-            <div className="heading my-2 text-[64px] leading-none tabular-nums">{draft[`${side}_score`] ?? 0}</div>
+          <div key={side} className="card flex flex-col items-center px-2 pb-4 pt-4">
+            <div className="line-clamp-2 min-h-10 text-center text-t3 font-bold leading-tight">{(side === 'home' ? home : away).name}</div>
+            <div className="heading my-2 text-t6 leading-none tabular-nums">{draft[`${side}_score`] ?? 0}</div>
             <button
               type="button"
               onClick={() => bump(side, 'score', 1)}
@@ -166,7 +166,7 @@ export function ScoreEntry() {
               onClick={() => bump(side, 'score', -1)}
               disabled={!draft[`${side}_score`] || draft.status === 'finished' || draft.status === 'cancelled'}
               aria-label="Poništi gol"
-              className="mt-2 grid h-11 w-full place-items-center rounded-xl bg-white/8 ring-1 ring-white/12 transition active:scale-95 disabled:opacity-30"
+              className="mt-2 grid h-12 w-full place-items-center rounded-xl bg-white/8 ring-1 ring-white/12 transition active:scale-95 disabled:opacity-30"
             >
               <Icon name="minus" className="size-6" />
             </button>
@@ -175,21 +175,21 @@ export function ScoreEntry() {
       </div>
 
       {msg && (
-        <p className={`mt-3 text-center text-[13px] font-bold ${msg.tone === 'ok' ? 'text-[#7ee2a8]' : msg.tone === 'warn' ? 'text-brand-soft' : 'text-[#ff8197]'}`}>{msg.text}</p>
+        <p className={`mt-4 text-center text-t2 font-bold ${msg.tone === 'ok' ? 'text-[#7ee2a8]' : msg.tone === 'warn' ? 'text-brand-soft' : 'text-[#ff8197]'}`}>{msg.text}</p>
       )}
 
       {started && (
-        <div className="card mt-4 p-3">
-          <div className="mb-2 text-center text-[12px] font-extrabold tracking-wider text-white/60 uppercase">Kartoni</div>
-          <div className="grid grid-cols-2 gap-3">
+        <div className="card mt-4 p-4">
+          <div className="mb-2 text-center text-t1 font-bold tracking-wider text-muted uppercase">Kartoni</div>
+          <div className="grid grid-cols-2 gap-2">
             {(['home', 'away'] as const).map((side) => (
               <div key={side} className="space-y-2">
                 {(['yellow', 'red'] as const).map((color) => (
                   <div key={color} className="flex items-center justify-between gap-1">
                     <button type="button" onClick={() => card(side, color, -1)} disabled={!draft[`${side}_${color}`]} className="grid size-10 place-items-center rounded-xl bg-white/8 ring-1 ring-white/12 disabled:opacity-30" aria-label="Makni karton"><Icon name="minus" className="size-4" /></button>
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex items-center gap-2">
                       <span className={`inline-block h-5 w-3.5 rounded-[3px] ${color === 'yellow' ? 'bg-[#ffd400]' : 'bg-live'}`} />
-                      <span className="w-5 text-center text-lg font-black tabular-nums">{draft[`${side}_${color}`] ?? 0}</span>
+                      <span className="w-5 text-center text-t4 font-bold tabular-nums">{draft[`${side}_${color}`] ?? 0}</span>
                     </span>
                     <button type="button" onClick={() => card(side, color, 1)} className="grid size-10 place-items-center rounded-xl bg-white/8 ring-1 ring-white/12" aria-label={color === 'yellow' ? 'Žuti karton' : 'Crveni karton'}><Icon name="plus" className="size-4" /></button>
                   </div>
@@ -201,22 +201,22 @@ export function ScoreEntry() {
       )}
 
       {started && level && knockout && (
-        <div className="card mt-4 p-3">
+        <div className="card mt-4 p-4">
           {!showPens && !needsPens ? (
             <Button variant="ghost" className="w-full" onClick={() => setShowPens(true)}>Jedanaesterci</Button>
           ) : (
             <>
-              <div className="mb-2 text-center text-[12px] font-extrabold tracking-wider text-brand-soft uppercase">Jedanaesterci</div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="mb-2 text-center text-t1 font-bold tracking-wider text-brand-soft uppercase">Jedanaesterci</div>
+              <div className="grid grid-cols-2 gap-2">
                 {(['home', 'away'] as const).map((side) => (
                   <div key={side} className="flex items-center justify-between gap-2">
-                    <button type="button" onClick={() => bump(side, 'penalties', -1)} className="grid size-11 place-items-center rounded-xl bg-white/8 ring-1 ring-white/12" aria-label="Manje"><Icon name="minus" className="size-5" /></button>
-                    <span className="heading text-3xl tabular-nums">{draft[`${side}_penalties`] ?? 0}</span>
-                    <button type="button" onClick={() => bump(side, 'penalties', 1)} className="grid size-11 place-items-center rounded-xl bg-brand text-white" aria-label="Više"><Icon name="plus" className="size-5" /></button>
+                    <button type="button" onClick={() => bump(side, 'penalties', -1)} className="grid size-12 place-items-center rounded-xl bg-white/8 ring-1 ring-white/12" aria-label="Manje"><Icon name="minus" className="size-5" /></button>
+                    <span className="heading text-t5 tabular-nums">{draft[`${side}_penalties`] ?? 0}</span>
+                    <button type="button" onClick={() => bump(side, 'penalties', 1)} className="grid size-12 place-items-center rounded-xl bg-brand text-white" aria-label="Više"><Icon name="plus" className="size-5" /></button>
                   </div>
                 ))}
               </div>
-              <button type="button" onClick={() => { setShowPens(false); void save({ ...draft, home_penalties: null, away_penalties: null }); }} className="mt-3 w-full text-[12px] font-bold text-white/50">
+              <button type="button" onClick={() => { setShowPens(false); void save({ ...draft, home_penalties: null, away_penalties: null }); }} className="mt-4 w-full text-t1 font-bold text-muted">
                 Makni jedanaesterce
               </button>
             </>
@@ -224,17 +224,17 @@ export function ScoreEntry() {
         </div>
       )}
 
-      <div className="mt-5 grid gap-2">
+      <div className="mt-6 grid gap-2">
         {draft.status === 'scheduled' && (
-          <Button onClick={() => save({ ...draft, home_score: draft.home_score ?? 0, away_score: draft.away_score ?? 0, status: 'live' })} className="h-14 text-base">
+          <Button onClick={() => save({ ...draft, home_score: draft.home_score ?? 0, away_score: draft.away_score ?? 0, status: 'live' })} className="h-14 text-t3">
             Počni utakmicu
           </Button>
         )}
         {draft.status === 'live' && needsPens && (
-          <p className="text-center text-[13px] font-bold text-brand-soft">Neriješeno: upiši jedanaesterce, pa završi utakmicu.</p>
+          <p className="text-center text-t2 font-bold text-brand-soft">Neriješeno: upiši jedanaesterce, pa završi utakmicu.</p>
         )}
         {draft.status === 'live' && (
-          <Button onClick={() => save({ ...draft, status: 'finished' })} disabled={needsPens} className="h-14 text-base">
+          <Button onClick={() => save({ ...draft, status: 'finished' })} disabled={needsPens} className="h-14 text-t3">
             <Icon name="check" className="size-5" /> Kraj utakmice
           </Button>
         )}

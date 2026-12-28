@@ -7,14 +7,14 @@ export function BrowserWarning() {
   if (!kind) return null;
   return (
     <div className="card mt-4 border border-[#ff8197]/50 p-4">
-      <div className="flex items-center gap-2 font-extrabold text-[#ff8197]">
+      <div className="flex items-center gap-2 font-bold text-[#ff8197]">
         <Icon name="info" className="size-5" />
         {kind === 'samsung' ? 'Otvoreno u Samsungovom pregledniku' : kind === 'inapp' ? 'Otvoreno unutar druge aplikacije' : 'Otvoreno u pregledniku koji nije Chrome'}
       </div>
-      <p className="mt-2 text-[14px] leading-relaxed text-white/80">
+      <p className="mt-2 text-t2 leading-relaxed text-white/80">
         Ovdje se aplikacija ne može dodati na početni zaslon i obavijesti ne rade. Otvori je u Chromeu.
       </p>
-      <a href={chromeIntentUrl()} className="mt-3 flex items-center justify-center rounded-xl bg-brand px-4 py-3 text-sm font-extrabold text-white">
+      <a href={chromeIntentUrl()} className="mt-4 flex items-center justify-center rounded-xl bg-brand px-4 py-4 text-t2 font-bold text-white">
         Otvori u Chromeu
       </a>
     </div>

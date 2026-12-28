@@ -43,17 +43,17 @@ export function Tables() {
           <section key={g.id}>
             <SectionTitle>Skupina {g.name}</SectionTitle>
             <div className="card overflow-hidden">
-              <table className="w-full text-[13px] tabular-nums">
-                <thead className="text-[11px] font-bold text-white/50 uppercase">
+              <table className="w-full text-t2 tabular-nums">
+                <thead className="text-t1 font-bold text-muted uppercase">
                   <tr className="border-b border-line">
-                    <th className="w-9 py-2 pl-3 text-left">#</th>
+                    <th className="w-10 py-2 pl-2 text-left">#</th>
                     <th className="py-2 text-left">Momčad</th>
                     <th className="w-6 text-center">U</th>
                     <th className="w-6 text-center">P</th>
                     <th className="w-6 text-center">N</th>
                     <th className="w-6 text-center">I</th>
-                    <th className="w-9 text-center">GR</th>
-                    <th className="w-8 pr-3 text-right">B</th>
+                    <th className="w-8 text-center">GR</th>
+                    <th className="w-8 pr-4 text-right">B</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -61,15 +61,15 @@ export function Tables() {
                     const goesTo = !r.needsLot ? advancing.get(`${r.rank}${g.name}`) : undefined;
                     return (
                       <tr key={r.teamId} className={`border-b border-line last:border-0 ${favorites.has(r.teamId) ? 'bg-brand/8' : ''}`}>
-                        <td className="py-2.5 pl-3">
-                          <span className={`grid size-6 place-items-center rounded-md text-[12px] font-extrabold ${bracketBadge(goesTo)}`}>
+                        <td className="py-2 pl-2">
+                          <span className={`grid size-6 place-items-center rounded-md text-t1 font-bold ${bracketBadge(goesTo)}`}>
                             {table.rows.some((x) => x.played) ? r.rank : i + 1}
                           </span>
                         </td>
                         <td className="py-2 pr-1">
                           <Link to={`${base}/momcad/${r.teamId}`} className="flex items-center gap-2">
                             <TeamBadge name={teamName(snap, r.teamId) ?? ''} teamId={r.teamId} size="size-6" />
-                            <span className="text-[14px] leading-tight font-semibold">{teamName(snap, r.teamId)}</span>
+                            <span className="text-t2 leading-tight font-semibold">{teamName(snap, r.teamId)}</span>
                             {r.needsLot && table.complete && <span className="shrink-0 text-brand-soft" title="Potreban ždrijeb">*</span>}
                           </Link>
                         </td>
@@ -78,7 +78,7 @@ export function Tables() {
                         <td className="text-center text-white/70">{r.drawn}</td>
                         <td className="text-center text-white/70">{r.lost}</td>
                         <td className="text-center text-white/70">{r.goalDiff > 0 ? `+${r.goalDiff}` : r.goalDiff}</td>
-                        <td className="pr-3 text-right text-[15px] font-black">{r.points}</td>
+                        <td className="display pr-4 text-right text-t4">{r.points}</td>
                       </tr>
                     );
                   })}
@@ -86,7 +86,7 @@ export function Tables() {
               </table>
             </div>
             {table.complete && table.needsLot && (
-              <p className="mt-2 text-[12px] text-brand-soft">* Momčadi su potpuno izjednačene. Redoslijed određuje organizator ždrijebom.</p>
+              <p className="mt-2 text-t1 text-brand-soft">* Momčadi su potpuno izjednačene. Redoslijed određuje organizator ždrijebom.</p>
             )}
           </section>
         );
@@ -95,10 +95,10 @@ export function Tables() {
         <CrossSection key={pos} position={pos} tables={tables.map(({ g, table }) => ({ groupName: g.name, table }))} advancing={advancing} />
       ))}
 
-      <p className="mt-6 text-[12px] leading-relaxed text-white/50">
+      <p className="mt-6 text-t1 leading-relaxed text-muted">
         U utakmice, P pobjede, N neriješeno, I izgubljene, GR gol-razlika, B bodovi
-        ({snap.tournament.points_win} / {snap.tournament.points_draw} / {snap.tournament.points_loss}).
-        {hasB(advancing) ? 'Žuto označena mjesta vode u A turnir, tirkizno u B turnir.' : 'Žuto označena mjesta vode u sljedeću fazu.'}
+        ({snap.tournament.points_win} / {snap.tournament.points_draw} / {snap.tournament.points_loss}).{' '}
+        {hasB(advancing) ? 'Zeleno označena mjesta vode u A turnir, tirkizno u B turnir.' : 'Zeleno označena mjesta vode u sljedeću fazu.'}
       </p>
     </div>
   );
@@ -107,7 +107,7 @@ export function Tables() {
 const PLACED_PLURAL = ['', 'Prvoplasirani', 'Drugoplasirani', 'Trećeplasirani', 'Četvrtoplasirani'];
 
 function bracketBadge(bracket: string | undefined): string {
-  if (bracket === undefined) return 'text-white/60';
+  if (bracket === undefined) return 'text-muted';
   if (bracket === 'B') return 'bg-bloom-cyan text-ink';
   return 'bg-brand text-white';
 }
@@ -130,15 +130,15 @@ function CrossSection({ position, tables, advancing }: {
     <section>
       <SectionTitle>{PLACED_PLURAL[position] ?? `${position}. mjesto`}</SectionTitle>
       <div className="card overflow-hidden">
-        <table className="w-full text-[13px] tabular-nums">
-          <thead className="text-[11px] font-bold text-white/50 uppercase">
+        <table className="w-full text-t2 tabular-nums">
+          <thead className="text-t1 font-bold text-muted uppercase">
             <tr className="border-b border-line">
-              <th className="w-9 py-2 pl-3 text-left">#</th>
+              <th className="w-10 py-2 pl-2 text-left">#</th>
               <th className="py-2 text-left">Momčad</th>
               <th className="w-8 text-center">Sk.</th>
-              <th className="w-9 text-center">GR</th>
+              <th className="w-8 text-center">GR</th>
               <th className="w-8 text-center">G</th>
-              <th className="w-8 pr-3 text-right">B</th>
+              <th className="w-8 pr-4 text-right">B</th>
             </tr>
           </thead>
           <tbody>
@@ -147,24 +147,24 @@ function CrossSection({ position, tables, advancing }: {
               const goesTo = cross.complete && !tie ? advancing.get(`${position}#${r.crossRank}`) : undefined;
               return (
                 <tr key={r.teamId} className={`border-b border-line last:border-0 ${favorites.has(r.teamId) ? 'bg-brand/8' : ''}`}>
-                  <td className="py-2 pl-3">
-                    <span className={`grid size-6 place-items-center rounded-md text-[12px] font-extrabold ${bracketBadge(goesTo)}`}>{r.crossRank}</span>
+                  <td className="py-2 pl-2">
+                    <span className={`grid size-6 place-items-center rounded-md text-t1 font-bold ${bracketBadge(goesTo)}`}>{r.crossRank}</span>
                   </td>
                   <td className="py-2 pr-1">
-                    <Link to={`${base}/momcad/${r.teamId}`} className="text-[13.5px] leading-tight font-bold">{teamName(snap, r.teamId)}</Link>
+                    <Link to={`${base}/momcad/${r.teamId}`} className="text-t2 leading-tight font-bold">{teamName(snap, r.teamId)}</Link>
                     {tie && cross.complete && <span className="text-brand-soft"> *</span>}
                   </td>
                   <td className="text-center text-white/70">{r.groupName}</td>
                   <td className="text-center text-white/70">{r.goalDiff > 0 ? `+${r.goalDiff}` : r.goalDiff}</td>
                   <td className="text-center text-white/70">{r.goalsFor}</td>
-                  <td className="pr-3 text-right text-[15px] font-black">{r.points}</td>
+                  <td className="display pr-4 text-right text-t4">{r.points}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-[12px] text-white/50">
+      <p className="mt-2 text-t1 text-muted">
         {cross.complete ? 'Konačno.' : 'Privremeno, dok se ne odigraju sve skupine.'} Uspoređuju se bodovi, gol-razlika, postignuti i primljeni golovi te kartoni.
       </p>
     </section>

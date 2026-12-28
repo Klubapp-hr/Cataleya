@@ -31,11 +31,11 @@ export function ShareButton({ title, text, url, className = '' }: { title: strin
         <Button onClick={share} className="flex-1">
           <Icon name="share" className="size-4" /> Podijeli
         </Button>
-        <a href={wa} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#25d366] px-4 text-sm font-extrabold text-ink">
+        <a href={wa} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#25d366] px-4 text-t2 font-bold text-ink">
           WhatsApp
         </a>
       </div>
-      {msg && <p className="mt-2 break-all text-center text-[12px] text-white/70">{msg}</p>}
+      {msg && <p className="mt-2 break-all text-center text-t1 text-white/70">{msg}</p>}
     </div>
   );
 }

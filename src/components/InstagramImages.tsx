@@ -21,8 +21,8 @@ export function InstagramSheet({ title, make, fileBase, onClose }: {
   const name = (i: number) => `${fileBase}${blobs && blobs.length > 1 ? `-${i + 1}` : ''}.png`;
   return (
     <Sheet title={title} onClose={onClose}>
-      {error && <p className="text-[14px] font-semibold text-live">{error}</p>}
-      {!blobs && !error && <p className="py-10 text-center text-[14px] text-muted">Slažem sliku…</p>}
+      {error && <p className="text-t2 font-semibold text-live">{error}</p>}
+      {!blobs && !error && <p className="py-10 text-center text-t2 text-muted">Slažem sliku…</p>}
       {blobs && (
         <div className="space-y-4">
           {urls.map((u, i) => (
@@ -38,7 +38,7 @@ export function InstagramSheet({ title, make, fileBase, onClose }: {
               Spremi sve ({blobs.length})
             </Button>
           )}
-          {done && <p className="text-center text-[13px] font-semibold text-ok">{done}</p>}
+          {done && <p className="text-center text-t2 font-semibold text-ok">{done}</p>}
         </div>
       )}
     </Sheet>

@@ -89,12 +89,12 @@ export function ExcelImport({ onClose }: { onClose(): void }) {
 
   return (
     <Sheet title="Uvoz rasporeda iz Excela" onClose={onClose}>
-      <div className="space-y-3 text-[13px] leading-relaxed text-white/75">
+      <div className="space-y-4 text-t2 leading-relaxed text-white/75">
         <p>Raspored može biti kao tablica s vremenom i stupcima <b>Teren 1</b>, <b>Teren 2</b> (u ćeliji „NK A – NK B”), ili kao popis sa stupcima <b>Datum, Vrijeme, Teren, Domaćin, Gost</b>.</p>
         <Field label="Datum ako ga nema u tablici">
           <Input type="date" value={defaultDate} onChange={(e) => setDefaultDate(e.target.value)} />
         </Field>
-        <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/20 text-sm font-extrabold text-white">
+        <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/20 text-t2 font-bold text-white">
           <Icon name="upload" className="size-5" /> {fileName || 'Odaberi .xlsx ili .csv'}
           <input type="file" accept=".xlsx,.csv" className="hidden" onChange={(e) => void read(e.target.files?.[0])} />
         </label>
@@ -104,26 +104,26 @@ export function ExcelImport({ onClose }: { onClose(): void }) {
         {rows && rows.length > 0 && (
           <>
             {unknownTeams.length > 0 && (
-              <p className="rounded-xl bg-live/15 p-3 text-[#ff9cae]">
+              <p className="rounded-xl bg-live/15 p-4 text-[#ff9cae]">
                 Ne poznajem momčadi: <b>{unknownTeams.join(', ')}</b>. Dodaj ih u „Momčadi” ili ispravi naziv u Excelu.
               </p>
             )}
             {unknownFields.length > 0 && (
-              <p className="rounded-xl bg-brand/10 p-3 text-brand-soft">Nepoznati tereni: <b>{unknownFields.join(', ')}</b>. Utakmice će biti bez terena.</p>
+              <p className="rounded-xl bg-brand/10 p-4 text-brand-soft">Nepoznati tereni: <b>{unknownFields.join(', ')}</b>. Utakmice će biti bez terena.</p>
             )}
             <div className="card max-h-72 divide-y divide-line overflow-y-auto">
               {rows.map((r, i) => {
                 const ok = r.homeId && r.awayId && r.date && !r.duplicate;
                 return (
-                  <div key={i} className={`flex items-center gap-2 px-3 py-2 text-[12px] ${ok ? '' : 'opacity-50'}`}>
+                  <div key={i} className={`flex items-center gap-2 px-4 py-2 text-t1 ${ok ? '' : 'opacity-50'}`}>
                     <span className="w-16 shrink-0 font-bold">{r.date ? dayShort(r.date).split(' ')[0] : '?'} {r.time}</span>
                     <span className="min-w-0 flex-1 truncate">{r.home} – {r.away}</span>
-                    <span className="shrink-0 text-white/50">{r.duplicate ? 'već postoji' : r.field ?? ''}</span>
+                    <span className="shrink-0 text-muted">{r.duplicate ? 'već postoji' : r.field ?? ''}</span>
                   </div>
                 );
               })}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <Button onClick={commit} disabled={busy || good.length === 0}>Uvezi {good.length} utakmica</Button>
               <Status status={status} />
             </div>

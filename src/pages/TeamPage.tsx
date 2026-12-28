@@ -1,10 +1,12 @@
 import { useParams } from 'react-router-dom';
 import { MatchCard } from '../components/MatchCard';
+import { grbMomcadi, Podaci, Podatak, Scena } from '../components/Scena';
 import { absoluteUrl, ShareButton } from '../components/Share';
 import { Empty, SectionTitle, StarButton, TeamBadge } from '../components/ui';
 import { useTournament } from '../data/TournamentContext';
 import { computeGroupTable } from '../lib/standings';
-import { byTime, involves, teamName } from '../lib/view';
+import { dayShort } from '../lib/time';
+import { byTime, involves, matchDay, matchTime, teamName } from '../lib/view';
 import { BackLink } from './MatchPage';
 
 export function TeamPage() {
@@ -26,33 +28,42 @@ export function TeamPage() {
     ).rows.find((r) => r.teamId === team.id)
     : undefined;
 
+  const sljedeca = matches.find((m) => m.status === 'scheduled' && m.starts_at);
+
   return (
     <div>
-      <BackLink />
-      <section className="card flex items-center gap-4 p-4">
-        <TeamBadge name={team.name} size="size-16" />
-        <div className="min-w-0 flex-1">
-          <h1 className="heading text-xl leading-tight">{team.name}</h1>
-          <p className="mt-1 text-[13px] text-white/60">
-            {category?.name}{group ? ` · Skupina ${group.name}` : ''}
+      <Scena cover={snap.tournament.cover_path} grbovi={[grbMomcadi(snap, team.id), grbMomcadi(snap, team.id)]}>
+        <BackLink />
+        <div className="flex items-center gap-4">
+          <TeamBadge name={team.name} teamId={team.id} size="size-16" className="bg-paper p-2 text-t4" />
+          <div className="min-w-0 flex-1">
+            <h1 className="heading text-t5 break-words">{team.name}</h1>
+            <p className="mt-1 text-t2 text-muted">{category?.name}{group ? ` · Skupina ${group.name}` : ''}</p>
+          </div>
+          <StarButton teamId={team.id} className="size-12 [&_svg]:size-8" />
+        </div>
+        {row && row.played > 0 ? (
+          <p className="mt-6 flex items-end gap-4">
+            <span className="glavna-brojka">{row.rank}.</span>
+            <span className="pb-2 text-t3 font-semibold">mjesto<br />u skupini</span>
           </p>
-        </div>
-        <StarButton teamId={team.id} className="size-11 [&_svg]:size-7" />
-      </section>
-
-      {row && (
-        <div className="mt-3 grid grid-cols-4 gap-2 text-center">
-          {[['Mjesto', `${row.rank}.`], ['Bodovi', row.points], ['Golovi', `${row.goalsFor}:${row.goalsAgainst}`], ['Utakmice', row.played]].map(([l, v]) => (
-            <div key={l} className="card py-2.5">
-              <div className="heading text-xl">{v}</div>
-              <div className="text-[11px] font-semibold text-white/55">{l}</div>
-            </div>
-          ))}
-        </div>
-      )}
+        ) : sljedeca?.starts_at ? (
+          <p className="mt-6 flex items-end gap-4">
+            <span className="glavna-brojka">{matchTime(snap, sljedeca)?.split(' – ')[0]}</span>
+            <span className="pb-2 text-t3 font-semibold">prva utakmica<br />{dayShort(matchDay(snap, sljedeca)!)}</span>
+          </p>
+        ) : null}
+        {row && row.played > 0 && (
+          <Podaci>
+            <Podatak naziv="Bodovi">{row.points}</Podatak>
+            <Podatak naziv="Golovi">{row.goalsFor}:{row.goalsAgainst}</Podatak>
+            <Podatak naziv="Utakmice">{row.played}</Podatak>
+          </Podaci>
+        )}
+      </Scena>
 
       <SectionTitle>Utakmice</SectionTitle>
-      {matches.length ? <div className="space-y-3">{matches.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Nema utakmica.</Empty>}
+      {matches.length ? <div className="space-y-2">{matches.map((m) => <MatchCard key={m.id} match={m} />)}</div> : <Empty>Nema utakmica.</Empty>}
 
       <ShareButton className="mt-6" title={team.name} text={`${team.name} na turniru ${snap.tournament.name}`} url={absoluteUrl(`/t/${snap.tournament.slug}/momcad/${team.id}`)} />
     </div>

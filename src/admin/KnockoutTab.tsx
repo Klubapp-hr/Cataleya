@@ -37,11 +37,11 @@ export function KnockoutTab() {
 
   return (
     <div>
-      <p className="mt-2 text-[13px] leading-relaxed text-white/65">
+      <p className="mt-2 text-t2 leading-relaxed text-muted">
         Za svaku utakmicu nastavka upiši tko u nju ulazi, npr. <b>1A</b> (1. u skupini A), <b>W:ČF1</b> (pobjednik ČF1) ili <b>L:PF1</b> (poraženi PF1).
         Momčadi se upišu same kad su rezultati poznati.
       </p>
-      <div className="mt-3 grid gap-2">
+      <div className="mt-4 grid gap-2">
         <Button onClick={() => setEditing('new')}><Icon name="plus" className="size-4" /> Utakmica nastavka</Button>
         {canTemplate && (
           <Button variant="ghost" onClick={addTemplate} disabled={busy}>Dodaj polufinala, za 3. mjesto i finale</Button>
@@ -58,20 +58,20 @@ export function KnockoutTab() {
             <SectionTitle>{STAGE_LABEL[stage]}</SectionTitle>
             <div className="card divide-y divide-line">
               {list.map((m) => (
-                <button key={m.id} type="button" onClick={() => setEditing(m)} className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left">
-                  <span className="w-10 shrink-0 text-[13px] font-black text-brand-soft">{m.code ?? '—'}</span>
-                  <div className="min-w-0 flex-1 text-[13px] leading-snug">
+                <button key={m.id} type="button" onClick={() => setEditing(m)} className="flex w-full items-center gap-2 px-4 py-2 text-left">
+                  <span className="w-10 shrink-0 text-t2 font-bold text-brand-soft">{m.code ?? '—'}</span>
+                  <div className="min-w-0 flex-1 text-t2 leading-snug">
                     {(['home', 'away'] as const).map((side) => {
                       const id = side === 'home' ? m.home_team_id : m.away_team_id;
                       const src = sourceLabel(side === 'home' ? m.home_source : m.away_source);
                       return (
                         <div key={side} className="truncate">
                           <b>{teamName(snap, id) ?? src ?? '—'}</b>
-                          {id && src && <span className="text-white/45"> · {src}</span>}
+                          {id && src && <span className="text-muted"> · {src}</span>}
                         </div>
                       );
                     })}
-                    <div className="truncate text-[11px] text-white/50">
+                    <div className="truncate text-t1 text-muted">
                       {[matchTime(snap, m) ?? 'bez termina', fieldName(snap, m.field_id), m.winner_place && `mjesta ${m.winner_place}/${m.loser_place ?? '–'}`, m.teams_locked && 'ručno'].filter(Boolean).join(' · ')}
                     </div>
                   </div>
@@ -107,15 +107,15 @@ function LotSection() {
   return (
     <section>
       <SectionTitle>Ždrijeb kod izjednačenja</SectionTitle>
-      <p className="mb-3 text-[13px] text-white/65">Ove momčadi nijedan kriterij nije razdvojio. Upiši redoslijed iz ždrijeba (1 = bolji).</p>
+      <p className="mb-4 text-t2 text-muted">Ove momčadi nijedan kriterij nije razdvojio. Upiši redoslijed iz ždrijeba (1 = bolji).</p>
       {tied.map(({ g, gts, rows }) => (
-        <div key={g.id} className="card mb-3 p-3">
-          <div className="mb-2 text-[12px] font-extrabold text-brand-soft uppercase">Skupina {g.name}</div>
+        <div key={g.id} className="card mb-4 p-4">
+          <div className="mb-2 text-t1 font-bold text-brand-soft uppercase">Skupina {g.name}</div>
           {rows.map((r) => {
             const gt = gts.find((x) => x.team_id === r.teamId)!;
             return (
-              <div key={r.teamId} className="flex items-center gap-3 py-1">
-                <span className="flex-1 text-[14px] font-bold">{teamName(snap, r.teamId)}</span>
+              <div key={r.teamId} className="flex items-center gap-2 py-1">
+                <span className="flex-1 text-t2 font-bold">{teamName(snap, r.teamId)}</span>
                 <Input
                   type="number" min={1} className="w-20 text-center"
                   value={ranks[r.teamId] ?? gt.lot_rank ?? ''}
@@ -126,7 +126,7 @@ function LotSection() {
           })}
         </div>
       ))}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <Button
           disabled={busy}
           onClick={() => save(Object.entries(ranks).map(([teamId, v]) => {

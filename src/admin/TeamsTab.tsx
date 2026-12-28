@@ -53,14 +53,14 @@ export function TeamsTab() {
 
   return (
     <div>
-      <SectionTitle action={<button type="button" onClick={() => setEditCat('new')} className="text-[12px] font-bold text-brand-soft">+ Kategorija</button>}>
+      <SectionTitle action={<button type="button" onClick={() => setEditCat('new')} className="text-t1 font-bold text-brand-soft">+ Kategorija</button>}>
         Kategorije
       </SectionTitle>
       <div className="flex flex-wrap gap-2">
         {snap.categories.map((c) => (
           <button key={c.id} type="button" onClick={() => (c.id === categoryId ? setEditCat(c) : setCategoryId(c.id))}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold ${c.id === categoryId ? 'bg-brand text-white' : 'bg-white/8 ring-1 ring-white/12'}`}>
-            {c.name}{c.id === categoryId && <Icon name="edit" className="size-3.5" />}
+            className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-t2 font-bold ${c.id === categoryId ? 'bg-brand text-white' : 'bg-white/8 ring-1 ring-white/12'}`}>
+            {c.name}{c.id === categoryId && <Icon name="edit" className="size-4" />}
           </button>
         ))}
       </div>
@@ -71,10 +71,10 @@ export function TeamsTab() {
         return (
           <section key={g?.id ?? 'none'}>
             <SectionTitle action={
-              <span className="flex gap-3">
-                <button type="button" onClick={() => setBulk({ groupId: g?.id ?? null })} className="text-[12px] font-bold text-brand-soft">+ Momčadi</button>
+              <span className="flex gap-2">
+                <button type="button" onClick={() => setBulk({ groupId: g?.id ?? null })} className="text-t1 font-bold text-brand-soft">+ Momčadi</button>
                 {g && list.length === 0 && (
-                  <button type="button" onClick={() => save([{ type: 'delete', table: 'groups', id: g.id }])} className="text-[12px] font-bold text-white/45">Obriši</button>
+                  <button type="button" onClick={() => save([{ type: 'delete', table: 'groups', id: g.id }])} className="text-t1 font-bold text-muted">Obriši</button>
                 )}
               </span>
             }>
@@ -82,26 +82,26 @@ export function TeamsTab() {
             </SectionTitle>
             <div className="card divide-y divide-line">
               {list.map((t) => (
-                <div key={t.id} className="flex items-center gap-2 py-1.5 pl-3.5 pr-1.5">
-                  <button type="button" onClick={() => setEditTeam(t)} className="min-w-0 flex-1 truncate text-left text-[14px] font-bold">{t.name}</button>
+                <div key={t.id} className="flex items-center gap-2 py-2 pl-4 pr-2">
+                  <button type="button" onClick={() => setEditTeam(t)} className="min-w-0 flex-1 truncate text-left text-t2 font-bold">{t.name}</button>
                   <select
                     value={g?.id ?? ''}
                     onChange={(e) => void moveTeam(t, e.target.value || null)}
                     aria-label="Skupina"
-                    className="h-9 rounded-lg bg-white/8 px-2 text-[12px] font-bold ring-1 ring-white/12"
+                    className="h-10 rounded-lg bg-white/8 px-2 text-t1 font-bold ring-1 ring-white/12"
                   >
                     <option value="">—</option>
                     {groups.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
                   </select>
                 </div>
               ))}
-              {!list.length && <p className="px-3.5 py-3 text-[13px] text-white/45">Prazno</p>}
+              {!list.length && <p className="px-4 py-4 text-t2 text-muted">Prazno</p>}
             </div>
           </section>
         );
       })}
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-2">
         <Button variant="ghost" onClick={addGroup} disabled={busy}><Icon name="plus" className="size-4" /> Skupina</Button>
         <Status status={status} />
       </div>
@@ -121,7 +121,7 @@ function TeamEditor({ team, onClose }: { team: Team; onClose(): void }) {
   const { save, status, busy } = useSave();
   return (
     <Sheet title="Momčad" onClose={onClose}>
-      <form className="space-y-3" onSubmit={async (e) => {
+      <form className="space-y-4" onSubmit={async (e) => {
         e.preventDefault();
         const m: Mutation[] = [];
         const clubId = club === 'new' ? clubFor(name.trim(), [...clubs], m) : club || null;
@@ -156,7 +156,7 @@ function BulkTeams({ groupId, onClose }: { groupId: string | null; onClose(): vo
   const { save, status, busy } = useSave();
   return (
     <Sheet title="Dodaj momčadi" onClose={onClose}>
-      <form className="space-y-3" onSubmit={async (e) => {
+      <form className="space-y-4" onSubmit={async (e) => {
         e.preventDefault();
         const existing = new Set(snap.teams.filter((t) => t.category_id === categoryId).map((t) => t.name.toLowerCase()));
         const names = [...new Set(text.split('\n').map((s) => s.trim()).filter(Boolean))].filter((n) => !existing.has(n.toLowerCase()));
@@ -185,7 +185,7 @@ function CategoryEditor({ category, onClose }: { category: Category | null; onCl
   const { save, status, busy } = useSave();
   return (
     <Sheet title={category ? 'Kategorija' : 'Nova kategorija'} onClose={onClose}>
-      <form className="space-y-3" onSubmit={async (e) => {
+      <form className="space-y-4" onSubmit={async (e) => {
         e.preventDefault();
         if (await save([{ type: 'upsert', table: 'categories', row: { ...c } }])) {
           setCategoryId(c.id);
@@ -193,7 +193,7 @@ function CategoryEditor({ category, onClose }: { category: Category | null; onCl
         }
       }}>
         <Field label="Naziv" hint="npr. 2019. – U8"><Input value={c.name} onChange={(e) => setC({ ...c, name: e.target.value })} required /></Field>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2">
           <Field label="Godište"><Input type="number" value={c.birth_year ?? ''} onChange={(e) => setC({ ...c, birth_year: e.target.value ? Number(e.target.value) : null })} /></Field>
           <Field label="Minuta"><Input type="number" min={1} value={c.match_minutes} onChange={(e) => setC({ ...c, match_minutes: Number(e.target.value) })} required /></Field>
           <Field label="Igrača"><Input type="number" min={1} max={11} value={c.players_on_field ?? ''} onChange={(e) => setC({ ...c, players_on_field: e.target.value ? Number(e.target.value) : null })} /></Field>

@@ -32,7 +32,7 @@ export function PostsTab() {
   });
   return (
     <div className="mt-4 space-y-4">
-      <p className="text-[14px] text-muted">Slike 1080 × 1350 za Instagram objavu: rezultati dana (karusel) i svaka utakmica posebno. Grbovi i sponzori ulaze sami.</p>
+      <p className="text-t2 text-muted">Slike 1080 × 1350 za Instagram objavu: rezultati dana (karusel) i svaka utakmica posebno. Grbovi i sponzori ulaze sami.</p>
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         {days.map((d) => (
           <Chip key={d} active={d === day} onClick={() => setDay(d)}>
@@ -51,15 +51,15 @@ export function PostsTab() {
       })}>
         Rezultati dana ({played.length} {played.length === 1 ? 'utakmica' : 'utakmica'})
       </Button>
-      {!played.length && <p className="text-center text-[13px] text-muted">Rezultati dana mogu se napraviti kad se odigra prva utakmica.</p>}
+      {!played.length && <p className="text-center text-t2 text-muted">Rezultati dana mogu se napraviti kad se odigra prva utakmica.</p>}
       <div className="card divide-y divide-line">
         {list.map((m) => (
-          <button key={m.id} type="button" onClick={() => open(m)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left">
+          <button key={m.id} type="button" onClick={() => open(m)} className="flex w-full items-center gap-2 px-4 py-2 text-left">
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14px] font-semibold">{sideLabel(snap, m, 'home').name} – {sideLabel(snap, m, 'away').name}</span>
-              <span className="block text-[12px] text-muted">{matchPhase(snap, m)}{m.home_score != null ? ` · ${m.home_score}:${m.away_score}` : ''}</span>
+              <span className="block truncate text-t2 font-semibold">{sideLabel(snap, m, 'home').name} – {sideLabel(snap, m, 'away').name}</span>
+              <span className="block text-t1 text-muted">{matchPhase(snap, m)}{m.home_score != null ? ` · ${m.home_score}:${m.away_score}` : ''}</span>
             </span>
-            <span className="text-[13px] font-semibold text-brand-soft">Slika</span>
+            <span className="text-t2 font-semibold text-brand-soft">Slika</span>
           </button>
         ))}
       </div>

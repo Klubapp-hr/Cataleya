@@ -28,19 +28,19 @@ export function VideoPlayer({ v }: { v: Video }) {
             <img src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`} alt="" className="size-full object-cover" />
             <span className="absolute inset-0 grid place-items-center bg-black/25">
               <span className="grid size-16 place-items-center rounded-full bg-[#ff0033] text-white shadow-lg">
-                <Icon name="play" className="size-9" />
+                <Icon name="play" className="size-10" />
               </span>
             </span>
             {v.is_live && <span className="absolute left-3 top-3"><LiveBadge /></span>}
           </button>
         )}
       </div>
-      <div className="flex items-start gap-2 p-3.5">
+      <div className="flex items-start gap-2 p-4">
         <div className="min-w-0 flex-1">
-          <div className="font-extrabold leading-snug">{v.title}</div>
-          <div className="mt-0.5 text-[12px] text-white/60">{v.is_live ? 'Prijenos uživo' : newsDate(v.published_at)}</div>
+          <div className="font-bold leading-snug">{v.title}</div>
+          <div className="mt-1 text-t1 text-muted">{v.is_live ? 'Prijenos uživo' : newsDate(v.published_at)}</div>
         </div>
-        <a href={`https://www.youtube.com/watch?v=${v.youtube_id}`} target="_blank" rel="noreferrer" className="shrink-0 text-[12px] font-bold text-white/65">YouTube ↗</a>
+        <a href={`https://www.youtube.com/watch?v=${v.youtube_id}`} target="_blank" rel="noreferrer" className="shrink-0 text-t1 font-bold text-muted">YouTube ↗</a>
       </div>
     </div>
   );
@@ -53,7 +53,7 @@ export function Videos() {
   return (
     <div>
       <PageTitle sub="Prijenosi uživo i snimke utakmica">Video</PageTitle>
-      <div className="mt-3 space-y-4">
+      <div className="mt-4 space-y-4">
         {list.length ? list.map((v) => <VideoPlayer key={v.id} v={v} />) : <Empty>Prijenosi i snimke utakmica bit će ovdje.</Empty>}
       </div>
     </div>

@@ -6,7 +6,7 @@ import { Icon } from '../../components/ui';
 export function Paragraphs({ text, className = '' }: { text: string | null | undefined; className?: string }) {
   if (!text?.trim()) return null;
   return (
-    <div className={`space-y-3 text-[15px] leading-relaxed text-white/85 ${className}`}>
+    <div className={`space-y-4 text-t3 leading-relaxed text-white/85 ${className}`}>
       {text.trim().split(/\n\s*\n/).map((p, i) => (
         <p key={i} className="whitespace-pre-line">{p}</p>
       ))}
@@ -26,12 +26,12 @@ export function RowLink({ to, href, icon, title, sub }: { to?: string; href?: st
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/12 text-brand-soft"><Icon name={icon} className="size-5" /></span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold">{title}</span>
-        {sub && <span className="block truncate text-[12px] text-white/65">{sub}</span>}
+        {sub && <span className="block truncate text-t1 text-muted">{sub}</span>}
       </span>
-      <Icon name={href ? 'external' : 'back'} className={`size-4 shrink-0 text-white/45 ${href ? '' : 'rotate-180'}`} />
+      <Icon name={href ? 'external' : 'back'} className={`size-4 shrink-0 text-muted ${href ? '' : 'rotate-180'}`} />
     </>
   );
-  const cls = 'flex items-center gap-3 px-4 py-3';
+  const cls = 'flex items-center gap-2 px-4 py-4';
   if (href) return <a href={href} target="_blank" rel="noreferrer" className={cls}>{body}</a>;
   return <Link to={to ?? '/'} className={cls}>{body}</Link>;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Scena } from '../../components/Scena';
 import { ClubBadge, PageTitle } from '../../components/HubLayout';
 import { Empty, Icon, LiveBadge, SectionTitle } from '../../components/ui';
 import { publishedNews, useContent } from '../../data/content';
@@ -46,8 +47,22 @@ export function HubHome() {
 
   return (
     <div>
-      {hero ? <Hero t={hero} liveCount={live[hero.id] ?? 0} /> : <Intro />}
-
+      <Scena cover={hero?.cover_path} svjetlo={hero && tournamentStatus(hero) === 'live' ? 'uzivo' : 'najava'}>
+        {hero ? <Hero t={hero} liveCount={live[hero.id] ?? 0} /> : <Intro />}
+        <nav aria-label="Turniri" className="staklo mt-8 grid grid-cols-3 divide-x divide-line">
+          {SERIES.map((s) => {
+            const t = currentEdition(list, s.key);
+            return (
+              <Link key={s.key} to={`/turnir/${s.key}`} className="flex min-w-0 flex-col items-center px-2 py-4 text-center">
+                <Icon name={s.icon} className="size-6" />
+                <span className="mt-2 text-t3 font-semibold">{s.label}</span>
+                <span className="text-t1 text-muted">{t ? dateSpan(t.start_date, t.end_date) : 'Uskoro'}</span>
+                {t && tournamentStatus(t) === 'live' && <span className="mt-2"><LiveBadge /></span>}
+              </Link>
+            );
+          })}
+        </nav>
+      </Scena>
 
       {liveVideo && (
         <>
@@ -56,28 +71,10 @@ export function HubHome() {
         </>
       )}
 
-      <SectionTitle>Turniri</SectionTitle>
-      <div className="grid grid-cols-3 gap-2">
-        {SERIES.map((s) => {
-          const t = currentEdition(list, s.key);
-          const st = t ? tournamentStatus(t) : null;
-          return (
-            <Link key={s.key} to={`/turnir/${s.key}`} className="card flex flex-col items-center px-2 pb-3 pt-3.5 text-center">
-              <Icon name={s.icon} className="size-7 text-brand-soft" />
-              <span className="mt-1.5 text-[14px] font-extrabold leading-tight">{s.label}</span>
-              <span className="mt-1 text-[11px] leading-tight text-white/70">
-                {t ? dateSpan(t.start_date, t.end_date) : 'Uskoro'}
-              </span>
-              {st === 'live' && <span className="mt-1.5"><LiveBadge /></span>}
-            </Link>
-          );
-        })}
-      </div>
-
       {news.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/vijesti" className="text-[12px] font-bold text-white/65">Sve →</Link>}>Vijesti</SectionTitle>
-          <div className="space-y-3">
+          <SectionTitle action={<Link to="/vijesti" className="text-t1 font-bold text-muted">Sve →</Link>}>Vijesti</SectionTitle>
+          <div className="space-y-4">
             {news.map((n, i) => <NewsCard key={n.id} n={n} big={i === 0} />)}
           </div>
         </>
@@ -85,14 +82,14 @@ export function HubHome() {
 
       {!liveVideo && lastVideo && (
         <>
-          <SectionTitle action={<Link to="/video" className="text-[12px] font-bold text-white/65">Sve →</Link>}>Video</SectionTitle>
+          <SectionTitle action={<Link to="/video" className="text-t1 font-bold text-muted">Sve →</Link>}>Video</SectionTitle>
           <VideoPlayer v={lastVideo} />
         </>
       )}
 
       {photos.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/galerija" className="text-[12px] font-bold text-white/65">Sve →</Link>}>Galerija</SectionTitle>
+          <SectionTitle action={<Link to="/galerija" className="text-t1 font-bold text-muted">Sve →</Link>}>Galerija</SectionTitle>
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
             {photos.map((p, i) => (
               <button key={p.id} type="button" onClick={() => setPhoto(i)} className="h-32 w-44 shrink-0 overflow-hidden rounded-xl bg-white/10">
@@ -104,31 +101,31 @@ export function HubHome() {
         </>
       )}
 
-      <SectionTitle action={<Link to="/klubovi" className="text-[12px] font-bold text-white/65">Svi klubovi →</Link>}>Moji klubovi</SectionTitle>
+      <SectionTitle action={<Link to="/klubovi" className="text-t1 font-bold text-muted">Svi klubovi →</Link>}>Moji klubovi</SectionTitle>
       {mine.length ? (
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           {mine.map((c) => (
-            <Link key={c.id} to={`/klub/${c.id}`} className="flex shrink-0 items-center gap-2 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4 ring-1 ring-white/20">
+            <Link key={c.id} to={`/klub/${c.id}`} className="flex shrink-0 items-center gap-2 rounded-full bg-white/12 py-2 pl-2 pr-4 ring-1 ring-white/20">
               <ClubBadge club={c} size="size-8" />
-              <span className="text-[14px] font-bold">{c.name}</span>
+              <span className="text-t2 font-bold">{c.name}</span>
             </Link>
           ))}
         </div>
       ) : (
-        <Link to="/klubovi" className="card flex items-center gap-3 p-4">
+        <Link to="/klubovi" className="card flex items-center gap-2 p-4">
           <Icon name="star" className="size-6 shrink-0 text-gold" />
-          <span className="flex-1 text-[14px] leading-snug">
+          <span className="flex-1 text-t2 leading-snug">
             <b>Prati svoj klub</b>
-            <span className="block text-[12px] text-white/65">Rezultati i obavijesti na svakom Cataleya Cupu, za sva godišta.</span>
+            <span className="block text-t1 text-muted">Rezultati i obavijesti na svakom Cataleya Cupu, za sva godišta.</span>
           </span>
-          <Icon name="back" className="size-4 rotate-180 text-white/45" />
+          <Icon name="back" className="size-4 rotate-180 text-muted" />
         </Link>
       )}
 
       {g.done.length > 0 && (
         <>
-          <SectionTitle action={<Link to="/pobjednici" className="text-[12px] font-bold text-white/65">Pobjednici →</Link>}>Završeni turniri</SectionTitle>
-          <div className="space-y-3">
+          <SectionTitle action={<Link to="/pobjednici" className="text-t1 font-bold text-muted">Pobjednici →</Link>}>Završeni turniri</SectionTitle>
+          <div className="space-y-4">
             {g.done.slice(0, 4).map((t) => <TournamentRow key={t.id} t={t} live={live[t.id]} />)}
           </div>
         </>
@@ -139,52 +136,51 @@ export function HubHome() {
 
 function Intro() {
   return (
-    <section className="card relative overflow-hidden px-5 pb-6 pt-7 text-center">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgb(255_255_255_/_0.22),transparent_70%)]" />
-      <img src="/logo.svg" alt="" className="relative mx-auto size-24 drop-shadow-[0_0_24px_rgb(255_255_255_/_0.22)]" />
-      <h1 className="heading relative mt-3 text-[28px] leading-none">Cataleya Cup</h1>
-      <p className="relative mt-3 text-sm text-white/75">Međunarodni nogometni turnir za djecu. Raspored, rezultati uživo, tablice i ždrijeb.</p>
-    </section>
+    <div>
+      <img src="/logo.svg" alt="" className="size-16 rounded-xl bg-paper p-2" />
+      <h1 className="heading mt-4 text-t6 leading-[0.92]">Cataleya<br />Cup</h1>
+      <p className="mt-4 max-w-80 text-t3 text-muted">Međunarodni nogometni turnir za djecu. Raspored, rezultati uživo, tablice i ždrijeb.</p>
+    </div>
   );
 }
 
+/** Jedna brojka: koliko se utakmica igra ili koliko je dana do početka. */
 function Hero({ t, liveCount }: { t: Tournament; liveCount: number }) {
-  const status = tournamentStatus(t);
+  const uzivo = tournamentStatus(t) === 'live';
   const days = daysUntil(t.start_date);
+  const broj = uzivo ? liveCount : days;
   return (
-    <Link to={`/t/${t.slug}`} className="card relative block overflow-hidden px-5 pb-6 pt-6 text-center">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgb(255_255_255_/_0.22),transparent_70%)]" />
-      <div className="relative">
-        <div className="text-[12px] font-extrabold tracking-[0.22em] text-brand-soft uppercase">
-          {status === 'live' ? 'Turnir je u tijeku' : 'Sljedeći turnir'}
-        </div>
-        <img src={assetUrl(t.logo_path) ?? '/logo.svg'} alt="" className="mx-auto mt-3 size-20 object-contain drop-shadow-[0_0_24px_rgb(255_255_255_/_0.22)]" />
-        <h1 className="heading mt-3 text-[26px] leading-tight">{t.name}</h1>
-        <p className="mt-2 text-sm text-white/75">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</p>
-        {status === 'live' ? (
-          <div className="mt-4 flex items-center justify-center gap-2">
-            {liveCount > 0 ? <><LiveBadge /><span className="text-[13px] font-bold">{liveCount} {liveCount === 1 ? 'utakmica' : 'utakmica'} uživo</span></> : <span className="text-[13px] text-white/75">Otvori raspored i rezultate →</span>}
-          </div>
-        ) : (
-          <div className="mt-4 inline-flex items-baseline gap-2 rounded-2xl bg-white/12 px-4 py-2 ring-1 ring-white/20">
-            <span className="heading text-3xl text-brand-soft">{days}</span>
-            <span className="text-[13px] font-bold text-white/85">{days === 1 ? 'dan' : 'dana'} do početka</span>
-          </div>
-        )}
-      </div>
+    <Link to={`/t/${t.slug}`} className="block">
+      <h1 className="heading text-t5">{t.name}</h1>
+      <p className="mt-1 text-t2 text-muted">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</p>
+      {broj > 0 ? (
+        <p className="mt-6 flex items-end gap-4">
+          <span className="glavna-brojka">{broj}</span>
+          <span className="pb-2 text-t3 font-semibold">{uzivo ? mnozina(broj, 'utakmica se', 'utakmice se', 'utakmica se') : mnozina(broj, 'dan', 'dana', 'dana')}<br />{uzivo ? (mnozina(broj, '1', '2', '1') === '2' ? 'igraju sada' : 'igra sada') : 'do početka'}</span>
+        </p>
+      ) : (
+        <p className="mt-6 text-t3 font-semibold">Turnir je u tijeku</p>
+      )}
+      <span className="mt-6 grid h-12 place-items-center rounded-xl bg-paper text-t3 font-bold text-brand">{uzivo ? 'Prati uživo' : 'Pogledaj raspored'}</span>
     </Link>
   );
 }
 
+function mnozina(n: number, jedan: string, dva: string, pet: string): string {
+  const d = n % 10, dd = n % 100;
+  if (d === 1 && dd !== 11) return jedan;
+  return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? dva : pet;
+}
+
 function TournamentRow({ t, live }: { t: Tournament; live?: number }) {
   return (
-    <Link to={`/t/${t.slug}`} className="card flex items-center gap-3 p-3.5">
+    <Link to={`/t/${t.slug}`} className="card flex items-center gap-2 p-4">
       <img src={assetUrl(t.logo_path) ?? '/logo.svg'} alt="" className="size-12 shrink-0 rounded-xl object-contain" />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-extrabold">{t.name}</div>
-        <div className="mt-0.5 truncate text-[12px] text-white/65">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</div>
+        <div className="truncate font-bold">{t.name}</div>
+        <div className="mt-1 truncate text-t1 text-muted">{dateSpan(t.start_date, t.end_date)}{t.place ? ` · ${t.place}` : ''}</div>
       </div>
-      {live ? <LiveBadge /> : <Icon name="back" className="size-4 shrink-0 rotate-180 text-white/45" />}
+      {live ? <LiveBadge /> : <Icon name="back" className="size-4 shrink-0 rotate-180 text-muted" />}
     </Link>
   );
 }
@@ -201,13 +197,13 @@ export function Winners() {
   return (
     <div>
       <PageTitle>Pobjednici</PageTitle>
-      <div className="mt-3 space-y-3">
+      <div className="mt-4 space-y-4">
         {list.length ? list.map((p) => (
           <Link key={p.category.id} to={`/t/${p.tournament.slug}/poredak`} className="card block p-4">
-            <div className="text-[12px] font-bold text-white/65">{p.tournament.name} · {p.category.name}</div>
+            <div className="text-t1 font-bold text-muted">{p.tournament.name} · {p.category.name}</div>
             {p.places.map((x) => (
-              <div key={x.place} className="mt-1.5 flex items-center gap-2 text-[14px]">
-                <span className={`heading w-6 ${x.place === 1 ? 'text-gold' : 'text-white/65'}`}>{x.place}.</span>
+              <div key={x.place} className="mt-2 flex items-center gap-2 text-t2">
+                <span className={`heading w-6 ${x.place === 1 ? 'text-gold' : 'text-muted'}`}>{x.place}.</span>
                 <span className="font-bold">{teamName(x.teamId)}</span>
                 {x.place === 1 && <Icon name="trophy" className="ml-auto size-5 text-gold" />}
               </div>

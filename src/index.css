@@ -16,6 +16,21 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
 
+  /* Šest veličina na mreži (vidi docs/DESIGN.md); t6 je jedna velika brojka po ekranu. */
+  --text-t1: 12px;
+  --text-t1--line-height: 16px;
+  --text-t2: 14px;
+  --text-t2--line-height: 20px;
+  --text-t3: 16px;
+  --text-t3--line-height: 24px;
+  --text-t4: 20px;
+  --text-t4--line-height: 24px;
+  --text-t5: 28px;
+  --text-t5--line-height: 32px;
+  --text-t6: clamp(72px, 24vw, 96px);
+  --text-t6--line-height: 1;
+  --radius-xl: 16px;
+
   --color-pitch-950: #f4f7f5;
   --color-pitch-900: #ffffff;
   --color-pitch-850: #ffffff;
@@ -56,6 +71,7 @@
   body {
     @apply bg-pitch-950 font-sans text-white antialiased;
     min-height: 100dvh;
+    overflow-x: clip;
   }
   button, a, input, select, textarea {
     @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/80 focus-visible:ring-offset-0;
@@ -80,34 +96,125 @@
   @apply rounded-xl border border-line bg-pitch-850 shadow-[0_1px_2px_rgb(16_48_29_/_0.06)];
 }
 
-/* Veliki naslovi žuti kao na plakatu turnira, s laganom sjenom da se čitaju na zelenoj. */
+/* Veliki naslovi su zeleni; u prizoru bijeli (boju daje .scena). */
 @layer base {
   main h1.heading,
-  main .heading.text-\[26px\],
-  main .heading.text-\[28px\] {
+  main .heading.text-t5 {
     color: var(--color-brand-soft);
   }
   /* Obojene i tamne površine: tekst i „white” su ondje prava bijela. */
   .on-color, .bg-brand, .bg-brand-deep, .bg-live, .bg-black, .bg-bloom-violet\/90,
   [class*='bg-black/'], [class*='bg-live/'] {
     --color-white: #ffffff;
+    --color-muted: rgb(255 255 255 / 0.8);
   }
-  /* Zaglavlje: zelena s grba i tanka crta u bojama cvijeta. */
+  /* Zaglavlje: zeleno staklo i tanka crta u bojama cvijeta. */
   .app-header {
     --color-white: #ffffff;
+    --color-muted: rgb(255 255 255 / 0.84);
+    --color-brand-soft: #ffffff;
     color: #ffffff;
-    background-color: var(--color-header) !important;
-    border-bottom: 0 !important;
-    background-image: linear-gradient(90deg, var(--color-bloom-pink), var(--color-bloom-violet) 50%, var(--color-bloom-cyan));
-    background-size: 100% 3px;
-    background-repeat: no-repeat;
-    background-position: bottom;
+    background:
+      linear-gradient(90deg, var(--color-bloom-pink), var(--color-bloom-violet) 50%, var(--color-bloom-cyan)) bottom / 100% 2px no-repeat,
+      rgb(33 99 63 / 0.86);
+    backdrop-filter: blur(16px) saturate(1.4);
   }
-  /* Odabrani čip u zaglavlju: bijeli s zelenim slovima. */
-  .app-header .bg-brand {
-    --color-white: var(--color-brand);
-    background-color: var(--color-paper) !important;
-    color: var(--color-brand) !important;
+  .donji-izbornik {
+    background: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+}
+
+@layer components {
+  /* Prizor: noćni travnjak ispod zaglavlja, preko cijele širine prozora. */
+  .scena {
+    --color-white: #ffffff;
+    --color-muted: #c4d8cb;
+    --color-brand-soft: #ffffff;
+    --color-line: rgb(255 255 255 / 0.18);
+    --snaga: 0.55;
+    position: relative;
+    isolation: isolate;
+    margin: calc(-16px - var(--zaglavlje, 0px)) calc(50% - 50vw) 0;
+    padding: calc(var(--zaglavlje, 0px) + 24px) 0 24px;
+    color: #ffffff;
+    background: #0a2417;
+  }
+  .scena[data-svjetlo='uzivo'] { --snaga: 1; }
+  .scena[data-svjetlo='kraj'] { --snaga: 0.35; }
+  .scena-pozadina { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .scena-pozadina::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(6 24 15 / 0.5), rgb(6 24 15 / 0.35) 60%, rgb(6 24 15 / 0.1));
+  }
+  .scena-foto { width: 100%; height: 100%; object-fit: cover; }
+  .travnjak {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: max(150%, 900px);
+    height: 150%;
+    background: repeating-linear-gradient(#1f6b41 0 7%, #195a36 7% 14%);
+    transform: translateX(-50%) perspective(640px) rotateX(52deg);
+    transform-origin: 50% 0;
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+  .travnjak svg { width: 100%; height: 100%; opacity: 0.32; }
+  /* Ambijent: boje grbova (ili cvijeta) razlivene s lijeve i desne strane. */
+  .scena-boja {
+    position: absolute;
+    top: 16%;
+    width: 256px;
+    height: 256px;
+    border-radius: 50%;
+    filter: blur(64px) saturate(1.4);
+    opacity: calc(0.24 + 0.24 * var(--snaga));
+  }
+  .scena-boja.lijevo { left: max(-96px, calc(50% - 384px)); background: var(--color-bloom-pink); }
+  .scena-boja.desno { right: max(-96px, calc(50% - 384px)); background: var(--color-bloom-cyan); }
+  .scena-boja:has(img) { background: none; opacity: calc(0.4 + 0.3 * var(--snaga)); }
+  .scena-boja img { width: 100%; height: 100%; object-fit: contain; }
+  .scena-reflektori {
+    position: absolute;
+    inset: 0;
+    opacity: var(--snaga);
+    background:
+      radial-gradient(60% 72% at 8% 0%, rgb(236 255 240 / 0.5), transparent 72%),
+      radial-gradient(60% 72% at 92% 0%, rgb(236 255 240 / 0.5), transparent 72%);
+    mix-blend-mode: soft-light;
+  }
+  /* Svjetlo s travnjaka prelijeva se na svijetlu stranicu ispod. */
+  .scena::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: -1;
+    height: 160px;
+    pointer-events: none;
+    background: linear-gradient(rgb(69 153 103 / 0.26), transparent);
+  }
+  /* Sadržaj nakon prizora ide iznad odsjaja (prozori „fixed” ostaju netaknuti). */
+  .scena ~ :not(.fixed) { position: relative; }
+  .staklo {
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 16px;
+    background: rgb(12 48 30 / 0.56);
+    backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .glavna-brojka {
+    font: 700 var(--text-t6) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .glavna-brojka.vrijeme { /* satnica i dvoznamenkasti rezultat */ font-size: clamp(56px, 18.5vw, 72px); }
+  .glavna-crta { margin-inline: 0.08em; opacity: 0.6; }
+  @media (prefers-reduced-transparency: reduce) {
+    .app-header { background-color: var(--color-header-deep); }
+    .donji-izbornik { background: #ffffff; }
+    .staklo { background: #14402a; }
   }
 }
 

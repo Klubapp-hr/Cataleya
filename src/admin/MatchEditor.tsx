@@ -60,8 +60,8 @@ export function MatchEditor({ match, stage, onClose }: { match?: Match; stage?: 
 
   return (
     <Sheet title={match ? 'Uredi utakmicu' : 'Nova utakmica'} onClose={onClose}>
-      <form onSubmit={submit} className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
+      <form onSubmit={submit} className="space-y-4">
+        <div className="grid grid-cols-2 gap-2">
           <Field label="Faza">
             <SelectBox value={m.stage} onChange={(e) => set('stage', e.target.value as MatchStage)} options={STAGE_ORDER.map((s) => [s, STAGE_LABEL[s]])} />
           </Field>
@@ -86,11 +86,11 @@ export function MatchEditor({ match, stage, onClose }: { match?: Match; stage?: 
           </Field>
         )}
 
-        <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+        <div className="grid grid-cols-[1.3fr_1fr] gap-2">
           <Field label="Datum"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></Field>
           <Field label="Početak"><Input type="time" value={time} onChange={(e) => setTime(e.target.value)} /></Field>
         </div>
-        <div className="grid grid-cols-[1.3fr_1fr] gap-3">
+        <div className="grid grid-cols-[1.3fr_1fr] gap-2">
           <Field label="Teren">
             <SelectBox value={m.field_id ?? ''} onChange={(e) => set('field_id', e.target.value || null)} options={[['', '— nije određen —'], ...snap.fields.map((f) => [f.id, f.name] as [string, string])]} />
           </Field>
@@ -103,8 +103,8 @@ export function MatchEditor({ match, stage, onClose }: { match?: Match; stage?: 
           const srcKey = `${side}_source` as const;
           const teamKey = `${side}_team_id` as const;
           return (
-            <div key={side} className="card space-y-2 p-3">
-              <div className="text-[12px] font-extrabold tracking-wider text-brand-soft uppercase">{side === 'home' ? 'Domaćin' : 'Gost'}</div>
+            <div key={side} className="card space-y-2 p-4">
+              <div className="text-t1 font-bold tracking-wider text-brand-soft uppercase">{side === 'home' ? 'Domaćin' : 'Gost'}</div>
               {knockout && (
                 <Field label="Tko ulazi (pravilo)" hint="1A = 1. u skupini A · 2#6 = 6. najbolji drugoplasirani · W:OS1 = pobjednik OS1 · L:PF1 = poraženi PF1">
                   <Input value={m[srcKey] ?? ''} onChange={(e) => set(srcKey, e.target.value || null)} placeholder="npr. 1A" className={sourceOk(m[srcKey]) ? '' : 'ring-live'} />
@@ -119,13 +119,13 @@ export function MatchEditor({ match, stage, onClose }: { match?: Match; stage?: 
 
         {knockout && (
           <>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <Field label="Pobjednik osvaja mjesto"><Input type="number" min={1} value={m.winner_place ?? ''} onChange={(e) => set('winner_place', e.target.value ? Number(e.target.value) : null)} /></Field>
               <Field label="Poraženi osvaja mjesto"><Input type="number" min={1} value={m.loser_place ?? ''} onChange={(e) => set('loser_place', e.target.value ? Number(e.target.value) : null)} /></Field>
             </div>
-            <label className="flex items-start gap-3 text-[13px] font-semibold">
-              <input type="checkbox" checked={m.teams_locked} onChange={(e) => set('teams_locked', e.target.checked)} className="mt-0.5 size-5 accent-[#f2c230]" />
-              <span>Ručno određene momčadi<span className="block text-[11px] font-normal text-white/50">Automatika neće mijenjati momčadi u ovoj utakmici.</span></span>
+            <label className="flex items-start gap-2 text-t2 font-semibold">
+              <input type="checkbox" checked={m.teams_locked} onChange={(e) => set('teams_locked', e.target.checked)} className="mt-1 size-5 accent-[#f2c230]" />
+              <span>Ručno određene momčadi<span className="block text-t1 font-normal text-muted">Automatika neće mijenjati momčadi u ovoj utakmici.</span></span>
             </label>
           </>
         )}

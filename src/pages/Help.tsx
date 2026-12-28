@@ -10,17 +10,17 @@ function Steps({ children }: { children: ReactNode }) {
 
 function Step({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <li className="flex gap-3 px-4 py-3 [counter-increment:step] before:grid before:size-7 before:shrink-0 before:place-items-center before:rounded-full before:bg-brand before:text-[13px] before:font-black before:text-white before:content-[counter(step)]">
-      <div className="min-w-0 text-[14px] leading-relaxed">
+    <li className="flex gap-2 px-4 py-4 [counter-increment:step] before:grid before:size-8 before:shrink-0 before:place-items-center before:rounded-full before:bg-brand before:text-t2 before:font-bold before:text-paper before:content-[counter(step)]">
+      <div className="min-w-0 text-t2 leading-relaxed">
         <div className="font-bold">{title}</div>
-        {children && <div className="mt-0.5 text-white/70">{children}</div>}
+        {children && <div className="mt-1 text-white/70">{children}</div>}
       </div>
     </li>
   );
 }
 
 function Tip({ children }: { children: ReactNode }) {
-  return <div className="card p-4 text-[14px] leading-relaxed text-white/80">{children}</div>;
+  return <div className="card p-4 text-t2 leading-relaxed text-white/80">{children}</div>;
 }
 
 /** Upute za roditelje, igrače i klubove (gledatelje). */
@@ -30,8 +30,8 @@ export function HelpParents() {
   return (
     <div>
       <BackLink />
-      <h1 className="heading text-xl">Kako pratiti turnir</h1>
-      <p className="mt-2 text-[14px] leading-relaxed text-white/70">
+      <h1 className="heading text-t4">Kako pratiti turnir</h1>
+      <p className="mt-2 text-t2 leading-relaxed text-white/70">
         Za roditelje, igrače i klubove. Ne treba prijava ni lozinka, a aplikacija ne traži nikakve podatke o djeci.
       </p>
 
@@ -48,7 +48,7 @@ export function HelpParents() {
       </Steps>
 
       <SectionTitle>Što gdje naći</SectionTitle>
-      <div className="card divide-y divide-line text-[14px] leading-relaxed">
+      <div className="card divide-y divide-line text-t2 leading-relaxed">
         {[
           ['star', 'Moje', 'Samo utakmice tvojih momčadi: odigrane s rezultatom, sljedeće s vremenom i terenom.'],
           ['home', 'Početna', 'Utakmice koje se upravo igraju, sljedeće utakmice i tvoje momčadi.'],
@@ -56,15 +56,15 @@ export function HelpParents() {
           ['table', 'Tablice', 'Poredak u skupinama i poredak drugoplasiranih. Žuto: ide u A turnir, tirkizno: ide u B turnir.'],
           ['bracket', 'Ždrijeb', 'Osmina finala i dalje, posebno za A i B turnir. Momčadi se upisuju same kad završe skupine.'],
         ].map(([icon, title, text]) => (
-          <div key={title} className="flex gap-3 px-4 py-3">
-            <Icon name={icon} className="mt-0.5 size-5 shrink-0 text-brand-soft" />
+          <div key={title} className="flex gap-2 px-4 py-4">
+            <Icon name={icon} className="mt-1 size-5 shrink-0 text-brand-soft" />
             <div><b>{title}:</b> <span className="text-white/75">{text}</span></div>
           </div>
         ))}
       </div>
 
       <SectionTitle>Dobro je znati</SectionTitle>
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Tip><b>Obavijesti na mobitel.</b> Za svaki gol, početak, kraj i karton tvojih momčadi. Uključuju se u Moje, a <Link to={`${base}/obavijesti`} className="font-bold text-brand-soft">ovdje su upute i video</Link>.</Tip>
         <Tip><b>Rezultat uživo.</b> Zapisničar uz teren upisuje golove, a rezultat se kod tebe osvježi sam za sekundu-dvije. Ne treba osvježavati stranicu.</Tip>
         <Tip><b>Gdje je teren?</b> Otvori utakmicu: piše teren i lokacija. Popis svih terena je u <Link to={`${base}/info`} className="font-bold text-brand-soft">O turniru</Link>.</Tip>
@@ -83,8 +83,8 @@ export function HelpScorekeeper() {
   return (
     <div>
       <BackLink />
-      <h1 className="heading text-xl">Upute za zapisničara</h1>
-      <p className="mt-2 text-[14px] leading-relaxed text-white/70">
+      <h1 className="heading text-t4">Upute za zapisničara</h1>
+      <p className="mt-2 text-t2 leading-relaxed text-white/70">
         Ti upisuješ rezultate utakmica na svom terenu. Roditelji ih odmah vide na mobitelima, a tablice i ždrijeb se računaju sami.
       </p>
 
@@ -112,7 +112,7 @@ export function HelpScorekeeper() {
       </Tip>
 
       <SectionTitle>Kad nešto pođe krivo</SectionTitle>
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Tip><b>Krivi rezultat nakon kraja:</b> otvori utakmicu i dodirni <b>Ispravi rezultat</b>, popravi i ponovno <b>Kraj utakmice</b>.</Tip>
         <Tip><b>Nema signala:</b> nastavi upisivati. Rezultat se sprema na mobitelu i šalje sam kad se veza vrati. To piše žutom porukom.</Tip>
         <Tip><b>Ne vidiš utakmicu ili su krive momčadi:</b> javi organizatoru. On može promijeniti momčadi, vrijeme i teren.</Tip>

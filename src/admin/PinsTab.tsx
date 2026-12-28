@@ -12,25 +12,25 @@ export function PinsTab() {
 
   return (
     <div>
-      <p className="mt-2 text-[13px] leading-relaxed text-white/65">
+      <p className="mt-2 text-t2 leading-relaxed text-muted">
         <b>Glavni PIN</b> otvara sve. <b>PIN terena</b> otvara samo upis rezultata za utakmice na tom terenu.
         PIN se nigdje ne prikazuje nakon spremanja; ako ga zaboraviš, postavi novi.
       </p>
-      {source.mode === 'demo' && <p className="mt-2 text-[12px] text-bloom-cyan">Demo: glavni PIN 9000, tereni redom 1001, 1002, …</p>}
+      {source.mode === 'demo' && <p className="mt-2 text-t1 text-bloom-cyan">Demo: glavni PIN 9000, tereni redom 1001, 1002, …</p>}
 
       <SectionTitle>Glavni PIN</SectionTitle>
       <PinRow fieldId={null} label="Organizator" />
 
-      <SectionTitle action={<button type="button" onClick={() => setEditField('new')} className="text-[12px] font-bold text-brand-soft">+ Teren</button>}>
+      <SectionTitle action={<button type="button" onClick={() => setEditField('new')} className="text-t1 font-bold text-brand-soft">+ Teren</button>}>
         Tereni
       </SectionTitle>
-      <div className="space-y-3">
+      <div className="space-y-4">
         {fields.map((f) => (
-          <div key={f.id} className="card p-3">
+          <div key={f.id} className="card p-4">
             <div className="mb-2 flex items-center">
-              <span className="font-extrabold">{f.name}</span>
-              {f.maps_url && <a href={f.maps_url} target="_blank" rel="noreferrer" className="ml-2 text-[12px] font-bold text-brand-soft">karta</a>}
-              <button type="button" onClick={() => setEditField(f)} className="ml-auto grid size-9 place-items-center rounded-lg text-white/50" aria-label="Uredi teren"><Icon name="edit" className="size-4" /></button>
+              <span className="font-bold">{f.name}</span>
+              {f.maps_url && <a href={f.maps_url} target="_blank" rel="noreferrer" className="ml-2 text-t1 font-bold text-brand-soft">karta</a>}
+              <button type="button" onClick={() => setEditField(f)} className="ml-auto grid size-10 place-items-center rounded-lg text-muted" aria-label="Uredi teren"><Icon name="edit" className="size-4" /></button>
             </div>
             <PinRow fieldId={f.id} label={`PIN za ${f.name}`} bare />
           </div>
@@ -47,7 +47,7 @@ function PinRow({ fieldId, label, bare = false }: { fieldId: string | null; labe
   const { save, status, busy } = useSave();
   return (
     <form
-      className={`${bare ? '' : 'card p-3'} flex flex-wrap items-center gap-2`}
+      className={`${bare ? '' : 'card p-4'} flex flex-wrap items-center gap-2`}
       onSubmit={async (e) => {
         e.preventDefault();
         if (await save([{ type: 'setPin', fieldId, pin }], `Novi PIN je ${pin}. Zapiši ga.`)) setPin('');
@@ -73,7 +73,7 @@ function FieldEditor({ field, onClose }: { field: FieldRow | null; onClose(): vo
   const { save, status, busy } = useSave();
   return (
     <Sheet title={field ? 'Teren' : 'Novi teren'} onClose={onClose}>
-      <form className="space-y-3" onSubmit={async (e) => {
+      <form className="space-y-4" onSubmit={async (e) => {
         e.preventDefault();
         const { id, name, venue, maps_url, sort_order } = f;
         if (await save([{ type: 'upsert', table: 'fields', row: { id, name, venue, maps_url, sort_order } }])) onClose();

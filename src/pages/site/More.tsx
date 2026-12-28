@@ -28,14 +28,14 @@ export function More() {
   return (
     <div>
       <PageTitle>Više</PageTitle>
-      <div className="mt-3 space-y-3">
+      <div className="mt-4 space-y-4">
         {groups.map((g, i) => (
           <div key={i} className="card divide-y divide-line">
             {g.map(([to, icon, title, sub]) => <RowLink key={to} to={to} icon={icon} title={title} sub={sub} />)}
           </div>
         ))}
       </div>
-      <p className="mt-6 text-center text-[12px] text-white/55">Cataleya Cup · međunarodni nogometni turnir za djecu · Zadar</p>
+      <p className="mt-6 text-center text-t1 text-muted">Cataleya Cup · međunarodni nogometni turnir za djecu · Zadar</p>
     </div>
   );
 }

@@ -52,11 +52,11 @@ export function NotificationsCard() {
 
   return (
     <div className="card p-4">
-      <div className="flex items-center gap-2.5">
-        <Icon name={prefs.enabled ? 'bell' : 'bell-off'} className={`size-6 ${prefs.enabled ? 'text-brand-soft' : 'text-white/50'}`} />
+      <div className="flex items-center gap-2">
+        <Icon name={prefs.enabled ? 'bell' : 'bell-off'} className={`size-6 ${prefs.enabled ? 'text-brand-soft' : 'text-muted'}`} />
         <div className="flex-1">
-          <div className="font-extrabold">Obavijesti na mobitel</div>
-          <div className="text-[12px] text-white/60">
+          <div className="font-bold">Obavijesti na mobitel</div>
+          <div className="text-t1 text-muted">
             {prefs.enabled ? `Uključene · pratiš ${count} ${count === 1 ? 'klub' : 'klubova'}` : 'Gol, početak, kraj i kartoni tvojih klubova'}
           </div>
         </div>
@@ -64,34 +64,34 @@ export function NotificationsCard() {
 
       {wrongBrowser() && <BrowserWarning />}
 
-      {support === 'demo' && <p className="mt-3 text-[13px] text-white/65">U demo načinu obavijesti ne rade.</p>}
+      {support === 'demo' && <p className="mt-4 text-t2 text-muted">U demo načinu obavijesti ne rade.</p>}
 
       {support === 'install' && (
-        <div className="mt-3 text-[13px] leading-relaxed text-white/75">
+        <div className="mt-4 text-t2 leading-relaxed text-white/75">
           Na iPhoneu obavijesti rade samo kad je aplikacija dodana na početni zaslon.
-          <Link to={guide} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-extrabold text-white">
+          <Link to={guide} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-4 text-t2 font-bold text-white">
             Pokaži mi kako (video)
           </Link>
         </div>
       )}
 
       {support === 'unsupported' && (
-        <p className="mt-3 text-[13px] leading-relaxed text-white/65">
+        <p className="mt-4 text-t2 leading-relaxed text-muted">
           Ovaj preglednik ne podržava obavijesti. Otvori stranicu u Chromeu i dodaj je na početni zaslon.{' '}
           <Link to={guide} className="font-bold text-brand-soft">Upute</Link>
         </p>
       )}
 
       {support === 'ok' && denied && (
-        <p className="mt-3 text-[13px] leading-relaxed text-white/75">
+        <p className="mt-4 text-t2 leading-relaxed text-white/75">
           Obavijesti su blokirane na ovom mobitelu. Uključi ih u postavkama: {isIos() ? 'Postavke → Obavijesti → Cataleya Cup' : 'dodirni lokot pokraj adrese → Dopuštenja → Obavijesti'}, pa se vrati ovdje.
         </p>
       )}
 
       {support === 'ok' && !denied && !prefs.enabled && (
-        <div className="mt-3">
+        <div className="mt-4">
           {count === 0 ? (
-            <p className="text-[13px] text-white/70">
+            <p className="text-t2 text-white/70">
               Prvo označi svoj klub zvjezdicom <Icon name="star" className="inline size-4 -translate-y-px text-gold" />.
             </p>
           ) : (
@@ -99,17 +99,17 @@ export function NotificationsCard() {
               <Icon name="bell" className="size-5" /> {busy ? 'Uključujem…' : 'Uključi obavijesti'}
             </Button>
           )}
-          <p className="mt-2 text-[12px] text-white/50">Mobitel će pitati smiješ li slati obavijesti. Dodirni „Dopusti”.</p>
+          <p className="mt-2 text-t1 text-muted">Mobitel će pitati smiješ li slati obavijesti. Dodirni „Dopusti”.</p>
         </div>
       )}
 
       {support === 'ok' && !denied && prefs.enabled && (
-        <div className="mt-3 space-y-2">
+        <div className="mt-4 space-y-2">
           {CHOICES.map((c) => {
             const on = c.events.every((e) => prefs.events.includes(e));
             return (
               <button key={c.label} type="button" disabled={busy} onClick={() => toggle(c.events)}
-                className="flex w-full items-center justify-between rounded-xl bg-white/6 px-3 py-2.5 text-left text-[14px] font-semibold">
+                className="flex w-full items-center justify-between rounded-xl bg-white/6 px-4 py-2 text-left text-t2 font-semibold">
                 {c.label}
                 <span className={`relative h-6 w-10 rounded-full transition ${on ? 'bg-brand' : 'bg-white/20'}`}>
                   <span className={`absolute top-0.5 size-5 rounded-full bg-paper shadow transition-all ${on ? 'left-[18px]' : 'left-0.5'}`} />
@@ -123,9 +123,9 @@ export function NotificationsCard() {
         </div>
       )}
 
-      {msg && <p className="mt-3 text-[13px] text-[#ff8197]">{msg}</p>}
+      {msg && <p className="mt-4 text-t2 text-[#ff8197]">{msg}</p>}
       {support !== 'install' && (
-        <Link to={guide} className="mt-3 block text-center text-[12px] font-bold text-brand-soft">Kako to radi i video upute</Link>
+        <Link to={guide} className="mt-4 block text-center text-t1 font-bold text-brand-soft">Kako to radi i video upute</Link>
       )}
     </div>
   );
@@ -137,11 +137,11 @@ export function NotifyBanner() {
   const prefs = readPrefs();
   if (prefs.enabled || pushSupport() === 'demo' || pushSupport() === 'unsupported') return null;
   return (
-    <Link to="/obavijesti" className="card mt-4 flex items-center gap-3 px-4 py-3">
+    <Link to="/obavijesti" className="card mt-4 flex items-center gap-2 px-4 py-4">
       <Icon name="bell" className="size-6 shrink-0 text-brand-soft" />
-      <span className="flex-1 text-[14px] leading-snug">
+      <span className="flex-1 text-t2 leading-snug">
         <b>Obavijest za svaki gol</b>
-        <span className="block text-[12px] text-white/60">
+        <span className="block text-t1 text-muted">
           {count ? 'Uključi obavijesti za svoje klubove' : 'Označi svoj klub zvjezdicom i uključi obavijesti'}
         </span>
       </span>

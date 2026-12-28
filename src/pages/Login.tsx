@@ -54,8 +54,8 @@ export function Login() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-xs pt-8 text-center">
       <Emblem className="mx-auto size-16" />
-      <h1 className="heading mt-4 text-xl">Prijava</h1>
-      <p className="mt-2 text-[13px] text-white/60">Za organizatora i zapisničare terena. Gledatelji ne trebaju prijavu.</p>
+      <h1 className="heading mt-4 text-t4">Prijava</h1>
+      <p className="mt-2 text-t2 text-muted">Za organizatora i zapisničare terena. Gledatelji ne trebaju prijavu.</p>
       <input
         value={pin}
         onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 8))}
@@ -64,13 +64,13 @@ export function Login() {
         autoFocus
         placeholder="PIN"
         aria-label="PIN"
-        className="mt-6 h-16 w-full rounded-2xl bg-white/8 text-center text-3xl font-black tracking-[0.5em] ring-1 ring-white/15 placeholder:tracking-normal placeholder:text-white/30"
+        className="mt-6 h-16 w-full rounded-2xl bg-white/8 text-center text-t5 font-bold tracking-[0.5em] ring-1 ring-white/15 placeholder:tracking-normal placeholder:text-white/30"
       />
-      {error && <p className="mt-3 text-sm font-bold text-[#ff8197]">{error}</p>}
+      {error && <p className="mt-4 text-t2 font-bold text-[#ff8197]">{error}</p>}
       <Button type="submit" disabled={pin.length < 4 || busy} className="mt-4 w-full">{busy ? 'Provjeravam…' : 'Uđi'}</Button>
-      <Link to={`${base}/upute-zapisnicar`} className="mt-5 inline-block text-[13px] font-bold text-brand-soft">Upute za zapisničara</Link>
+      <Link to={`${base}/upute-zapisnicar`} className="mt-6 inline-block text-t2 font-bold text-brand-soft">Upute za zapisničara</Link>
       {source.mode === 'demo' && (
-        <p className="mt-6 text-[12px] leading-relaxed text-white/45">
+        <p className="mt-6 text-t1 leading-relaxed text-muted">
           Demo PIN-ovi: organizator 9000
           {snap.fields.map((f) => <span key={f.id}> · {f.name} {DEMO_PINS.fields[f.id]}</span>)}
         </p>

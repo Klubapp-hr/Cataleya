@@ -30,27 +30,27 @@ export function ChromeGate() {
   if (!GATE_ON || skip || isNativeApp() || isStandalone() || !isMobile() || isChrome() || pathname === GUIDE) return null;
   const where = isSamsungBrowser() ? 'Samsungovom pregledniku' : isIos() ? 'Safariju ili drugom pregledniku' : 'pregledniku koji nije Chrome';
   return (
-    <div className="fixed inset-0 z-[100] overflow-y-auto bg-pitch-950 px-5 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-[calc(env(safe-area-inset-top)+2rem)]">
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-pitch-950 px-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-[calc(env(safe-area-inset-top)+2rem)]">
       <div className="mx-auto flex max-w-sm flex-col items-center text-center">
         <img src="/logo.svg" alt="" className="size-24" />
-        <h1 className="heading mt-4 text-[24px] leading-tight">Otvori aplikaciju u Chromeu</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-white/90">
+        <h1 className="heading mt-4 text-t5 leading-tight">Otvori aplikaciju u Chromeu</h1>
+        <p className="mt-4 text-t3 leading-relaxed text-white/90">
           Aplikaciju si otvorio u <b>{where}</b>. Na početni zaslon dodaje se iz preglednika <b>Chrome</b>, a bez toga ne dobivaš
           obavijesti o golovima i rezultatima.
         </p>
-        <a href={chromeIntentUrl()} className="mt-6 block w-full rounded-2xl bg-brand py-4 text-[17px] font-extrabold text-white shadow-lg">
+        <a href={chromeIntentUrl()} className="mt-6 block w-full rounded-2xl bg-brand py-4 text-t3 font-bold text-white shadow-lg">
           Otvori u Chromeu
         </a>
-        <a href={chromeStoreUrl()} className="mt-3 block w-full rounded-2xl bg-white/12 py-3 font-bold ring-1 ring-white/30">
+        <a href={chromeStoreUrl()} className="mt-4 block w-full rounded-2xl bg-white/12 py-4 font-bold ring-1 ring-white/30">
           Nemam Chrome – preuzmi ga ({isIos() ? 'App Store' : 'Google Play'})
         </a>
-        <p className="mt-4 text-[13px] text-white/80">
+        <p className="mt-4 text-t2 text-white/80">
           Ako se Chrome ne otvori, otvori ga sam i upiši <b className="text-white">{location.host}</b>.
         </p>
-        <a href={GUIDE} className="mt-4 text-[14px] font-bold underline">Upute s videom</a>
+        <a href={GUIDE} className="mt-4 text-t2 font-bold underline">Upute s videom</a>
         <button
           type="button"
-          className="mt-8 text-[13px] text-white/65 underline"
+          className="mt-8 text-t2 text-muted underline"
           onClick={() => {
             try {
               sessionStorage.setItem(SKIP, '1');
@@ -97,11 +97,11 @@ export function InstallBanner() {
     // pokazuje se tek kad roditelj dodirne „Obavijesti” (BrowserWarning na toj stranici).
     if (!SHOW_CHROME_HINT || hidden) return null;
     return (
-      <div className="flex items-center gap-3 border-b border-line bg-paper px-4 py-2 text-[12px] leading-tight">
+      <div className="flex items-center gap-2 border-b border-line bg-paper px-4 py-2 text-t1 leading-tight">
         <Icon name="home" className="size-5 shrink-0 text-brand" />
         <span className="flex-1">Za obavijesti i ikonu na početnom zaslonu otvori u <b>Chromeu</b>.</span>
-        <a href={chromeIntentUrl()} className="rounded-lg bg-brand px-2.5 py-1 text-[12px] font-extrabold text-white">Chrome</a>
-        <button type="button" aria-label="Zatvori" onClick={hide} className="grid size-7 place-items-center text-white/50"><Icon name="x" className="size-4" /></button>
+        <a href={chromeIntentUrl()} className="rounded-lg bg-brand px-2 py-1 text-t1 font-bold text-white">Chrome</a>
+        <button type="button" aria-label="Zatvori" onClick={hide} className="grid size-8 place-items-center text-muted"><Icon name="x" className="size-4" /></button>
       </div>
     );
   }
@@ -110,7 +110,7 @@ export function InstallBanner() {
     <div className="bg-live text-white">
       <button
         type="button"
-        className="flex w-full items-center gap-3 px-4 py-2.5 text-left"
+        className="flex w-full items-center gap-2 px-4 py-2 text-left"
         onClick={async () => {
           if (oneTap) {
             await promptInstall();
@@ -121,15 +121,15 @@ export function InstallBanner() {
         }}
       >
         <Icon name="home" className="size-6 shrink-0" />
-        <span className="flex-1 text-[13px] leading-tight">
-          <b className="block text-[15px]">Dodaj aplikaciju na početni zaslon!</b>
+        <span className="flex-1 text-t2 leading-tight">
+          <b className="block text-t3">Dodaj aplikaciju na početni zaslon!</b>
           {oneTap ? 'Dodirni ovdje i odaberi Instaliraj.' : 'Bez toga ne primaš obavijesti. Dodirni za upute.'}
         </span>
-        <span className="rounded-lg bg-white px-3 py-1.5 text-[13px] font-extrabold text-live">{oneTap ? 'Instaliraj' : open ? 'Zatvori' : 'Kako?'}</span>
+        <span className="rounded-lg bg-white px-4 py-2 text-t2 font-bold text-live">{oneTap ? 'Instaliraj' : open ? 'Zatvori' : 'Kako?'}</span>
       </button>
       {open && (
-        <div className="px-5 pb-3 text-[13px]">
-          <ol className="space-y-1.5">
+        <div className="px-6 pb-4 text-t2">
+          <ol className="space-y-2">
             {ios ? (
               <>
                 <li><b>1.</b> U adresnoj traci Chromea dodirni ikonu <b>Dijeli</b> (kvadrat sa strelicom).</li>
